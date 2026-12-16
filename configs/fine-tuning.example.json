@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "workflow": "fine_tuning",
+  "model": "smolvla",
+  "base_checkpoint": {
+    "uri": "lerobot/smolvla_base",
+    "revision": null
+  },
+  "data": {
+    "reference": null,
+    "revision": null,
+    "train_split": null,
+    "validation_split": null
+  },
+  "adaptation": {
+    "method": null,
+    "trainable_modules": null,
+    "lora_rank": null,
+    "lora_target_modules": null
+  },
+  "optimizer": {
+    "name": null,
+    "learning_rate": null,
+    "schedule": null,
+    "weight_decay": null
+  },
+  "execution": {
+    "seed": 0,
+    "precision": null,
+    "micro_batch_size": null,
+    "gradient_accumulation": null,
+    "max_optimizer_steps": null,
+    "gradient_checkpointing": null,
+    "device_count": 1
+  },
+  "measurement": {
+    "synchronize_device": true,
+    "warmup_steps": null,
+    "measured_steps": null,
+    "include_data_loading": null
+  },
+  "evaluation": {
+    "compare_base_checkpoint": true,
+    "held_out_protocol": null,
+    "verify_saved_checkpoint_reload": true
+  },
+  "note": "Planning template only. No runner consumes this file. Resolve model support and all applicable parameters before execution."
+}

@@ -1,0 +1,12 @@
+diff --git a/nuScenes/projects/mmdet3d_plugin/ops/setup.py b/nuScenes/projects/mmdet3d_plugin/ops/setup.py
+--- a/nuScenes/projects/mmdet3d_plugin/ops/setup.py
++++ b/nuScenes/projects/mmdet3d_plugin/ops/setup.py
+@@ -56,7 +56,7 @@ if __name__ == "__main__":
+                 "deformable_aggregation_ext",
+                 module=".",
+                 sources=[
+-                    f"src/deformable_aggregation.cpp",
++                    f"src/deformable_aggregation_binding.cpp",
+                     f"src/deformable_aggregation_cuda.cu",
+                 ],
+             ),

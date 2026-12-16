@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "openvla": {
+      "url": "https://github.com/openvla/openvla.git",
+      "commit": "c8f03f48af692657d3060c19588038c7220e9af9",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/openvla/openvla/tree/c8f03f48af692657d3060c19588038c7220e9af9"
+    },
+    "openpi": {
+      "url": "https://github.com/Physical-Intelligence/openpi.git",
+      "commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479"
+    },
+    "lerobot": {
+      "url": "https://github.com/huggingface/lerobot.git",
+      "commit": "aa0428e97b1cb2e31e4a5215d93f6972fab59cee",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/huggingface/lerobot/tree/aa0428e97b1cb2e31e4a5215d93f6972fab59cee"
+    },
+    "groot": {
+      "url": "https://github.com/NVIDIA/Isaac-GR00T.git",
+      "commit": "83485ee431d67abd90f3d7032e917df368bef05f",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/NVIDIA/Isaac-GR00T/tree/83485ee431d67abd90f3d7032e917df368bef05f"
+    },
+    "octo": {
+      "url": "https://github.com/octo-models/octo.git",
+      "commit": "241fb3514b7c40957a86d869fecb7c7fc353f540",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/octo-models/octo/tree/241fb3514b7c40957a86d869fecb7c7fc353f540"
+    },
+    "faster-action-models": {
+      "url": "https://github.com/AMD-AGI/faster-action-models.git",
+      "commit": "a5fa73101988870e51f04fe1e7be5da56dda3841",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/AMD-AGI/faster-action-models/tree/a5fa73101988870e51f04fe1e7be5da56dda3841"
+    },
+    "alpamayo2-edge": {
+      "url": "https://github.com/NVlabs/alpamayo2-edge.git",
+      "commit": "02f55a7aeabc1a2b9f7a80445c08e40bddc89f5e",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/NVlabs/alpamayo2-edge/tree/02f55a7aeabc1a2b9f7a80445c08e40bddc89f5e"
+    },
+    "alpamayo1.5": {
+      "url": "https://github.com/NVlabs/alpamayo1.5.git",
+      "commit": "36aeb4c5938cbc2eb2aed33b22434773da4ab639",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/NVlabs/alpamayo1.5/tree/36aeb4c5938cbc2eb2aed33b22434773da4ab639"
+    },
+    "alpamayo2": {
+      "url": "https://github.com/NVlabs/alpamayo2.git",
+      "commit": "59776920bbd981f2c989213bba5ee8594e71ed1d",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/NVlabs/alpamayo2/tree/59776920bbd981f2c989213bba5ee8594e71ed1d"
+    },
+    "autovla": {
+      "url": "https://github.com/ucla-mobility/AutoVLA.git",
+      "commit": "ba34eed74ce6729e7986592d0e66cbaca397b4fa",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/ucla-mobility/AutoVLA/tree/ba34eed74ce6729e7986592d0e66cbaca397b4fa"
+    },
+    "unidrivevla": {
+      "url": "https://github.com/xiaomi-research/unidrivevla.git",
+      "commit": "9ab5308c8146cd1124d11cbc315144852b56b5bb",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/xiaomi-research/unidrivevla/tree/9ab5308c8146cd1124d11cbc315144852b56b5bb"
+    },
+    "opendrivevla": {
+      "url": "https://github.com/DriveVLA/OpenDriveVLA.git",
+      "commit": "10e8095bc618d508cb70cca37b6956ac4db6e9f3",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/DriveVLA/OpenDriveVLA/tree/10e8095bc618d508cb70cca37b6956ac4db6e9f3"
+    },
+    "simlingo": {
+      "url": "https://github.com/RenzKa/simlingo.git",
+      "commit": "743b243afd6cf5ff51b9fa1f8cac86f22d569684",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/RenzKa/simlingo/tree/743b243afd6cf5ff51b9fa1f8cac86f22d569684"
+    },
+    "diffusiondrive": {
+      "url": "https://github.com/hustvl/DiffusionDrive.git",
+      "commit": "9b52ed0ec06b073d82d6f392ab084c7b301c8681",
+      "resolved_on": "2026-12-14",
+      "license_reference": "https://github.com/hustvl/DiffusionDrive/tree/9b52ed0ec06b073d82d6f392ab084c7b301c8681"
+    }
+  }
+}

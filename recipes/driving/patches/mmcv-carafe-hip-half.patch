@@ -1,0 +1,11 @@
+diff --git a/third_party/mmcv-1.7.2/mmcv/ops/csrc/common/cuda/carafe_cuda_kernel.cuh b/third_party/mmcv-1.7.2/mmcv/ops/csrc/common/cuda/carafe_cuda_kernel.cuh
+--- a/third_party/mmcv-1.7.2/mmcv/ops/csrc/common/cuda/carafe_cuda_kernel.cuh
++++ b/third_party/mmcv-1.7.2/mmcv/ops/csrc/common/cuda/carafe_cuda_kernel.cuh
+@@ -57,6 +57,6 @@ __device__ __forceinline__ phalf warpReduceSum(phalf val) {
+   for (int offset = WARP_SIZE / 2; offset > 0; offset /= 2)
+ #ifdef MMCV_WITH_HIP
+-    __PHALF(val) += __shfl_down(val, offset);
++    __PHALF(val) += __shfl_down(static_cast<__half>(__PHALF(val)), offset);
+ #else
+     __PHALF(val) +=
+         __shfl_down_sync(FULL_MASK, static_cast<__half>(__PHALF(val)), offset);

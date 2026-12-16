@@ -1,0 +1,577 @@
+{
+  "schema_version": 2,
+  "reviewed_on": "2026-12-15",
+  "models": [
+    {
+      "id": "openvla",
+      "name": "OpenVLA",
+      "domain": "robotics",
+      "kind": "vla",
+      "source": "openvla",
+      "checkpoint": {
+        "uri": "openvla/openvla-7b",
+        "revision": "47a0ec7fc4ec123775a391911046cf33cf9ed83f",
+        "reference": "https://huggingface.co/openvla/openvla-7b"
+      },
+      "recipe": "recipes/robotics/openvla.md",
+      "inputs": "Image and language instruction",
+      "outputs": "Robot action",
+      "upstream_evaluation": "Recorded observation inference; task-specific robot evaluation",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "openvla-instinct-native-rest"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "openvla-instinct-native-libero-lora3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "openvla-instinct-native-rest"
+        }
+      }
+    },
+    {
+      "id": "pi0",
+      "name": "pi0",
+      "domain": "robotics",
+      "kind": "flow_matching_policy",
+      "source": "openpi",
+      "checkpoint": {
+        "uri": "gs://openpi-assets/checkpoints/pi0_base",
+        "revision": null,
+        "reference": "https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479",
+        "manifest_sha256": "f34efced84236d445aa50352f3d88ce87121834fe8a934fd6120e6de16b8c5de"
+      },
+      "recipe": "recipes/robotics/openpi.md",
+      "inputs": "Images, robot state and language instruction",
+      "outputs": "Robot action chunk",
+      "upstream_evaluation": "Publisher examples; task-specific adaptation",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "pi0-instinct-native-websocket"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "pi0-instinct-native-aloha-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "pi0-instinct-native-websocket"
+        }
+      }
+    },
+    {
+      "id": "pi05",
+      "name": "pi0.5",
+      "domain": "robotics",
+      "kind": "flow_matching_policy",
+      "source": "openpi",
+      "checkpoint": {
+        "uri": "gs://openpi-assets/checkpoints/pi05_base",
+        "revision": null,
+        "reference": "https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479",
+        "manifest_sha256": "11d2bce87a4bb78ba64949e4f358c2ce1ff4cdff97546321f5b853896ce1fd93"
+      },
+      "recipe": "recipes/robotics/openpi.md",
+      "inputs": "Images, robot state and language instruction",
+      "outputs": "Robot action chunk",
+      "upstream_evaluation": "Publisher examples; task-specific adaptation",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "pi05-instinct-native-websocket"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "pi05-instinct-native-libero-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "pi05-instinct-native-websocket"
+        }
+      }
+    },
+    {
+      "id": "smolvla",
+      "name": "SmolVLA",
+      "domain": "robotics",
+      "kind": "vla",
+      "source": "lerobot",
+      "checkpoint": {
+        "uri": "lerobot/smolvla_base",
+        "revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+        "reference": "https://huggingface.co/lerobot/smolvla_base"
+      },
+      "recipe": "recipes/robotics/lerobot.md",
+      "inputs": "Images, robot state and language instruction",
+      "outputs": "Robot action chunk",
+      "upstream_evaluation": "LeRobot observation and rollout examples",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "smolvla-instinct-rocm72-ft3"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "smolvla-instinct-rocm72-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "smolvla-instinct-native-zenoh"
+        }
+      },
+      "checkpoint_dependencies": [
+        {
+          "uri": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+          "revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+          "reference": "https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct"
+        }
+      ]
+    },
+    {
+      "id": "groot-n1.7",
+      "name": "Isaac GR00T N1.7",
+      "domain": "robotics",
+      "kind": "vla",
+      "source": "groot",
+      "checkpoint": {
+        "uri": "nvidia/GR00T-N1.7-3B",
+        "revision": "373d34e2723d928870157d07dc216a19a624b5bb",
+        "reference": "https://huggingface.co/nvidia/GR00T-N1.7-3B"
+      },
+      "recipe": "recipes/robotics/groot.md",
+      "inputs": "Images, embodiment-specific state and language",
+      "outputs": "Robot action chunk",
+      "upstream_evaluation": "Provided DROID episodes; task-specific simulation benchmarks",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "groot-n17-instinct-native-zmq"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "groot-n17-instinct-droid-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "groot-n17-instinct-native-zmq"
+        }
+      },
+      "checkpoint_dependencies": [
+        {
+          "uri": "nvidia/Cosmos-Reason2-2B",
+          "revision": "9ce19a195e423419c349abfc86fd07178b230561",
+          "role": "Native vision-language backbone"
+        }
+      ]
+    },
+    {
+      "id": "octo",
+      "name": "Octo",
+      "domain": "robotics",
+      "kind": "generalist_policy",
+      "source": "octo",
+      "checkpoint": {
+        "uri": "rail-berkeley/octo-base-1.5",
+        "revision": "ee3c10e8edd6ce2e8b1e8744d3c6fba4097bed48",
+        "reference": "https://huggingface.co/rail-berkeley/octo-base-1.5"
+      },
+      "recipe": "recipes/robotics/octo.md",
+      "inputs": "Observation history and task conditioning",
+      "outputs": "Robot action chunk",
+      "upstream_evaluation": "Publisher inference example; matching robot configuration",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "octo-instinct-websocket-adapter"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "octo-instinct-aloha-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "octo-instinct-websocket-adapter"
+        }
+      }
+    },
+    {
+      "id": "fastwam",
+      "name": "FastWAM baseline",
+      "domain": "robotics",
+      "kind": "world_action_model",
+      "source": "faster-action-models",
+      "checkpoint": {
+        "uri": "yuanty/fastwam",
+        "revision": "8eaceeb24c3cc92ff2a9c9a9d266a4941b836705",
+        "reference": "https://huggingface.co/yuanty/fastwam"
+      },
+      "recipe": "recipes/robotics/faster-action-models.md",
+      "inputs": "Images, state and text context",
+      "outputs": "Robot action chunk",
+      "upstream_evaluation": "Supplied episode_perf helpers; separate LIBERO evaluation",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "fastwam-instinct-native-websocket"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "fastwam-instinct-native-libero-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "fastwam-instinct-native-websocket"
+        }
+      }
+    },
+    {
+      "id": "dit4dit",
+      "name": "DiT4DiT baseline",
+      "domain": "robotics",
+      "kind": "world_action_model",
+      "source": "faster-action-models",
+      "checkpoint": {
+        "uri": "mondo-robotics/dit4dit-model",
+        "revision": "46237aebd3df427fcfb6a8ddc5ba5a3ab7b04a44",
+        "reference": "https://huggingface.co/mondo-robotics/dit4dit-model"
+      },
+      "recipe": "recipes/robotics/faster-action-models.md",
+      "inputs": "Images, state and language instruction",
+      "outputs": "Robot action chunk",
+      "upstream_evaluation": "Supplied latency worker; separate LIBERO evaluation",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "dit4dit-instinct-native-websocket"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "dit4dit-instinct-native-libero-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "dit4dit-instinct-native-websocket"
+        }
+      }
+    },
+    {
+      "id": "alpamayo-2-edge",
+      "name": "Alpamayo 2 Edge",
+      "domain": "driving",
+      "kind": "reasoning_vla",
+      "source": "alpamayo2-edge",
+      "checkpoint": {
+        "uri": "nvidia/Alpamayo2-Edge",
+        "revision": "b92b6aa326bd3e2235db28f248ad5a30b5890e64",
+        "reference": "https://huggingface.co/nvidia/Alpamayo2-Edge"
+      },
+      "recipe": "recipes/driving/alpamayo2-edge.md",
+      "inputs": "Multi-camera history, ego history and navigation text",
+      "outputs": "Reasoning text and future ego poses",
+      "upstream_evaluation": "PhysicalAI-AV navigation manifest",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "alpamayo-2-edge-instinct-recorded-websocket"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "alpamayo-edge-instinct-native-joint-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "alpamayo-2-edge-instinct-recorded-websocket"
+        }
+      },
+      "dataset_evaluation": {
+        "status": "BLOCKED_INPUT_ACCESS",
+        "reason": "Real PhysicalAI-AV navigation evaluation is deferred pending dataset access review."
+      }
+    },
+    {
+      "id": "alpamayo-1.5",
+      "name": "Alpamayo 1.5",
+      "domain": "driving",
+      "kind": "reasoning_vla",
+      "source": "alpamayo1.5",
+      "checkpoint": {
+        "uri": "nvidia/Alpamayo-1.5-10B",
+        "revision": "b12f967150b28ca76775aadc89a6dcc3140041bc",
+        "reference": "https://huggingface.co/nvidia/Alpamayo-1.5-10B"
+      },
+      "recipe": "recipes/driving/alpamayo1.5.md",
+      "inputs": "Multi-camera history, ego history and navigation text",
+      "outputs": "Reasoning text and future trajectory",
+      "upstream_evaluation": "PhysicalAI-AV inference notebook",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "alpamayo-15-instinct-recorded-websocket"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "alpamayo15-instinct-native-nav-expert-ft3",
+          "source": "alpamayo15-training"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "alpamayo-15-instinct-recorded-websocket"
+        }
+      },
+      "checkpoint_dependencies": [
+        {
+          "uri": "nvidia/Cosmos-Reason2-8B",
+          "revision": "a9fae2cf89dc64db96b12860417f0eb403013bb9",
+          "role": "Native processor and backbone configuration; access required during model initialization"
+        }
+      ]
+    },
+    {
+      "id": "alpamayo-2-super",
+      "name": "Alpamayo 2 Super",
+      "domain": "driving",
+      "kind": "reasoning_vla",
+      "source": "alpamayo2",
+      "checkpoint": {
+        "uri": "nvidia/Alpamayo2-Super",
+        "revision": "42485540dd2c60e0784505401b6dac3bede4a06a",
+        "reference": "https://huggingface.co/nvidia/Alpamayo2-Super"
+      },
+      "recipe": "recipes/driving/alpamayo2.md",
+      "inputs": "Multi-camera history, ego history and text",
+      "outputs": "Reasoning text and future trajectory",
+      "upstream_evaluation": "PhysicalAI-AV validation manifest and native expert",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "alpamayo-2-super-instinct-recorded-websocket"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "alpamayo-super-instinct-native-expert-ft3",
+          "source": "alpamayo2-super-training"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "alpamayo-2-super-instinct-recorded-websocket"
+        }
+      }
+    },
+    {
+      "id": "autovla",
+      "name": "AutoVLA",
+      "domain": "driving",
+      "kind": "reasoning_vla",
+      "source": "autovla",
+      "checkpoint": {
+        "uri": "Zewei-Zhou/AutoVLA",
+        "revision": "a7d7ba3ed7529b248d2694c2defa31b35208340f",
+        "reference": "https://huggingface.co/Zewei-Zhou/AutoVLA"
+      },
+      "recipe": "recipes/driving/autovla.md",
+      "inputs": "Driving observations and task context",
+      "outputs": "Planning trajectory with optional reasoning",
+      "upstream_evaluation": "Released NAVSIM checkpoint and evaluation script",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "autovla-instinct-websocket-adapter"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "autovla-instinct-native-no-cot-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "autovla-instinct-websocket-adapter"
+        }
+      }
+    },
+    {
+      "id": "unidrivevla",
+      "name": "UniDriveVLA Base",
+      "domain": "driving",
+      "kind": "vla",
+      "source": "unidrivevla",
+      "checkpoint": {
+        "uri": "owl10/UniDriveVLA_Nusc_Base_Stage3",
+        "revision": "29d3aa2203c65c42b9931035a171093ca478d79a",
+        "reference": "https://huggingface.co/owl10/UniDriveVLA_Nusc_Base_Stage3"
+      },
+      "recipe": "recipes/driving/unidrivevla.md",
+      "inputs": "Driving images, vehicle state and task context",
+      "outputs": "Perception, understanding and planning outputs",
+      "upstream_evaluation": "nuScenes; separate Bench2Drive checkpoint",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "unidrivevla-instinct-native-head-websocket"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "unidrivevla-instinct-native-mini-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "unidrivevla-instinct-native-head-websocket"
+        }
+      },
+      "checkpoint_dependencies": [
+        {
+          "uri": "Qwen/Qwen3-VL-2B-Instruct",
+          "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+          "role": "Publisher example constructor; all trained parameters then restored from full checkpoint"
+        }
+      ]
+    },
+    {
+      "id": "opendrivevla",
+      "name": "OpenDriveVLA",
+      "domain": "driving",
+      "kind": "vla",
+      "source": "opendrivevla",
+      "checkpoint": {
+        "uri": "OpenDriveVLA/OpenDriveVLA-0.5B",
+        "revision": "5b219caae79ae65b7068fc9cf442220b75f07dff",
+        "reference": "https://huggingface.co/OpenDriveVLA/OpenDriveVLA-0.5B"
+      },
+      "recipe": "recipes/driving/opendrivevla.md",
+      "inputs": "Driving perception, ego state and driver command",
+      "outputs": "Driving action or trajectory representation",
+      "upstream_evaluation": "nuScenes recorded-data evaluation",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "opendrivevla-instinct-native-vision-websocket"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "opendrivevla-instinct-reconstructed-sft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "opendrivevla-instinct-native-vision-websocket"
+        }
+      }
+    },
+    {
+      "id": "simlingo",
+      "name": "SimLingo",
+      "domain": "driving",
+      "kind": "vla",
+      "source": "simlingo",
+      "checkpoint": {
+        "uri": "RenzKa/simlingo",
+        "revision": "26c7c89e797d4e25bbf640013317af8da26a5454",
+        "reference": "https://huggingface.co/RenzKa/simlingo"
+      },
+      "recipe": "recipes/driving/simlingo.md",
+      "inputs": "Camera observation and driving context",
+      "outputs": "Driving actions and language outputs",
+      "upstream_evaluation": "CARLA 0.9.15 / Bench2Drive",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "simlingo-instinct-websocket-adapter"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "simlingo-instinct-native-driving-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "simlingo-instinct-websocket-adapter"
+        }
+      }
+    },
+    {
+      "id": "diffusiondrive",
+      "name": "DiffusionDrive",
+      "domain": "driving",
+      "kind": "diffusion_planner",
+      "source": "diffusiondrive",
+      "checkpoint": {
+        "uri": "hustvl/DiffusionDrive",
+        "revision": "8e3cc29cfdb5aa1a4c0818012f9a250d5153bc71",
+        "reference": "https://huggingface.co/hustvl/DiffusionDrive"
+      },
+      "recipe": "recipes/driving/diffusiondrive.md",
+      "inputs": "Driving sensor observations and ego state",
+      "outputs": "Planning trajectory",
+      "upstream_evaluation": "NAVSIM; separate nuScenes checkpoint",
+      "validation": {
+        "inference": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "diffusiondrive-instinct-websocket-adapter"
+        },
+        "fine_tuning": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "diffusiondrive-instinct-native-mini-ft3"
+        },
+        "serving": {
+          "status": "SMOKE_PASS",
+          "backend": "rocm",
+          "configuration": "diffusiondrive-instinct-websocket-adapter"
+        }
+      }
+    }
+  ],
+  "scope": {
+    "workflows": [
+      "inference",
+      "fine_tuning"
+    ],
+    "pretraining": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "model": "alpamayo-2-edge",
+  "hardware": {
+    "required_backend": "rocm",
+    "visible_gpus": 1
+  },
+  "workload": {
+    "example": "publisher navigation manifest",
+    "input_revision": null,
+    "asset_hashes": {},
+    "seed": 0,
+    "batch_size": 1,
+    "precision": "bf16",
+    "trajectory_candidates": 1
+  },
+  "model_parameters": {
+    "reasoning_max_new_tokens": null,
+    "denoising_steps": null,
+    "guidance": null,
+    "attention_backend": "sdpa",
+    "compile": false
+  },
+  "measurement": {
+    "scope": "prepared observation to complete reasoning and trajectory",
+    "warmup_calls": 3,
+    "minimum_measured_calls": 30,
+    "synchronize_device": true,
+    "checkpoint_load_included": false,
+    "file_decode_included": false,
+    "output_save_included": false
+  },
+  "note": "Planning template, not an executable adapter or a measured configuration. Resolve every null field or document why it is inapplicable before a run."
+}

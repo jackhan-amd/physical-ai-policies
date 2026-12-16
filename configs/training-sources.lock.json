@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "alpamayo-recipes": {
+      "url": "https://github.com/NVlabs/alpamayo-recipes.git",
+      "commit": "f8528d43ed1433b9a4d09d547facfe371f1ed527",
+      "resolved_on": "2026-12-15",
+      "license_reference": "https://github.com/NVlabs/alpamayo-recipes/blob/f8528d43ed1433b9a4d09d547facfe371f1ed527/LICENSE"
+    },
+    "alpamayo2-super-training": {
+      "url": "https://github.com/NVlabs/alpamayo2.git",
+      "commit": "9596749e33552468f3ae70da8c237bdd0401e59a",
+      "resolved_on": "2026-12-15",
+      "license_reference": "https://github.com/NVlabs/alpamayo2/blob/9596749e33552468f3ae70da8c237bdd0401e59a/LICENSE",
+      "model": "alpamayo-2-super"
+    },
+    "alpamayo15-training": {
+      "url": "https://github.com/NVlabs/alpamayo.git",
+      "commit": "f3198c2f6158e1158ae8cb4fc7d7716bd25085bb",
+      "model": "alpamayo-1.5",
+      "resolved_on": "2026-12-15",
+      "license_reference": "https://github.com/NVlabs/alpamayo/blob/f3198c2f6158e1158ae8cb4fc7d7716bd25085bb/LICENSE"
+    },
+    "flash-attention-training": {
+      "url": "https://github.com/Dao-AILab/flash-attention.git",
+      "commit": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+      "resolved_on": "2026-12-15",
+      "license_reference": "https://github.com/Dao-AILab/flash-attention/blob/060c9188beec3a8b62b33a3bfa6d5d2d44975fab/LICENSE"
+    }
+  }
+}
