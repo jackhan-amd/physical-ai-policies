@@ -12,6 +12,17 @@ Each catalog entry pins its upstream source commit. Inference, serving and
 fine-tuning have independent validation states. The Instinct results below are
 bounded smoke checks; other configurations need their own execution evidence.
 
+## Robotics on ROCm series
+
+[Project overview and workflow](https://jackhan-amd.github.io/robotics/)
+
+| Repository | Scope |
+|---|---|
+| [robotics-simulators](https://github.com/jackhan-amd/robotics-simulators) | GPU physics, rendering and environment scaling |
+| [robotics-policies](https://github.com/jackhan-amd/robotics-policies) | Robot and driving policy inference, serving and fine-tuning |
+| [robotics-worldmodels](https://github.com/jackhan-amd/robotics-worldmodels) | Future-observation and latent-state prediction |
+| [robotics-evaluation](https://github.com/jackhan-amd/robotics-evaluation) | Action-to-environment feedback checks with pinned components |
+
 ## Instinct smoke checks
 
 | Model | Inference | Serving | Fine-tuning | Scope |
@@ -132,9 +143,11 @@ adapter requires publisher dataset approval.
 
 ## Closed-loop integration
 
-The [integration plan](docs/closed-loop.md) starts with a native OpenVLA/LIBERO
-rollout, followed by a separate action-conditioned world-model check. These
-connections are planned; current results cover standalone model workflows.
+The [feedback integrations](docs/closed-loop.md) are maintained in
+[robotics-evaluation](https://github.com/jackhan-amd/robotics-evaluation).
+OpenVLA/LIBERO and pi0.5/LIBERO passed bounded observation/action feedback
+checks. MILE passed a separate native actor/RSSM latent feedback check.
+Task-success rates and feedback-loop throughput were not measured.
 
 ## Evaluation scope
 
