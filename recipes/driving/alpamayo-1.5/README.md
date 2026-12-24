@@ -141,3 +141,11 @@ processor. BF16 reloading casts persistent buffers; the wrapper restores their
 saved FP32 dtypes before the full exact comparison. It releases the completed
 training model to `meta` before loading the fresh instance. Optimizer-state resume,
 convergence, task quality and steady-state throughput are not evaluated.
+
+## Recorded example image
+
+![Recorded native camera input](evidence/recorded-input.png)
+
+A camera frame from the exact prepared input used by the reviewed inference
+path. This is a recorded input, not a predicted future. The [capture record](evidence/recorded-input.json)
+retains the input and image hashes. Existing model and dataset terms apply.

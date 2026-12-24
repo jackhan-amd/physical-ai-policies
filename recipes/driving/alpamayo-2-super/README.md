@@ -137,3 +137,11 @@ memory observation, not a steady-state training benchmark.
 The [accepted configuration](../../../configs/reviewed-smokes.json) records the
 resolved model/trainer settings, input hashes and required compatibility settings.
 Task quality, Stage-1 adaptation and sustained throughput remain unmeasured.
+
+## Recorded example image
+
+![Recorded native camera input](evidence/recorded-input.png)
+
+A camera frame from the exact prepared input used by the reviewed inference
+path. This is a recorded input, not a predicted future. The [capture record](evidence/recorded-input.json)
+retains the input and image hashes. Existing model and dataset terms apply.

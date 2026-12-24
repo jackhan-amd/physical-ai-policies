@@ -1,4 +1,4 @@
-# Robotics policies on AMD GPUs
+# Physical AI policies on AMD GPUs
 
 Recipes for inference and fine-tuning of robot action models and autonomous
 driving policies on AMD GPUs. The catalog covers manipulation VLAs, world action

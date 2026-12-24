@@ -116,3 +116,11 @@ and installed packages. The small import patch is recorded by the recipe.
 Occ3D labels are acquired from a pinned community mirror; original Occ3D and
 nuScenes terms remain applicable. The repository does not redistribute these
 labels, sensor payloads or model weights.
+
+## Recorded example images
+
+The Alpamayo project evidence folders contain individual camera frames from
+the exact prepared native inference inputs. These are input visualizations, not
+model predictions. Their input hashes match the reviewed preparation records.
+The publisher dataset and model terms linked in each recipe remain applicable;
+our MIT license does not relicense the underlying examples.

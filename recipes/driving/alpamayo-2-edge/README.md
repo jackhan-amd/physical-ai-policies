@@ -152,3 +152,11 @@ throughput were not evaluated.
 Upstream source retains its license and notices. Check the model card, backbone
 terms and dataset conditions before use or redistribution. Their payloads are
 acquired separately from this repository.
+
+## Recorded example image
+
+![Recorded native camera input](evidence/recorded-input.png)
+
+A camera frame from the exact prepared input used by the reviewed inference
+path. This is a recorded input, not a predicted future. The [capture record](evidence/recorded-input.json)
+retains the input and image hashes. Existing model and dataset terms apply.

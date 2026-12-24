@@ -1,0 +1,14 @@
+{
+  "model": "alpamayo-1.5",
+  "kind": "Recorded native inference input, not a predicted output",
+  "input_sha256": "dde731f7da4f330399c407d50733cfbf98c25f7bde0fd6a6db739ddfe4520217",
+  "tensor_key": "image_frames",
+  "flattened_frame_index": 0,
+  "shape": [
+    1080,
+    1920,
+    3
+  ],
+  "sha256": "ec790399dfe3a9273778561b4af93d6242d9ba49d8ae25db31ca5038b2b453d7",
+  "model_rerun": false
+}
