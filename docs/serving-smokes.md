@@ -67,7 +67,7 @@ install model-specific dependencies in their own virtual environments.
 ## OpenVLA
 
 ```bash
-bash recipes/robotics/prepare_openvla.sh "$WORK_ROOT"
+bash recipes/robotics/openvla/setup/prepare_openvla.sh "$WORK_ROOT"
 "$WORK_ROOT/envs/openvla/bin/python" tools/catalog_asset_inventory.py \
   --catalog configs/models.json --models-root "$MODEL_ROOT" \
   --output "$WORK_ROOT/artifacts/serving-asset-inventory.json"
@@ -86,10 +86,10 @@ checkpoint's `bridge_orig` statistics.
 
 ## pi0 and pi0.5
 
-[`prepare_openpi.sh`](../recipes/robotics/prepare_openpi.sh) creates the model
+[`prepare_openpi.sh`](../recipes/robotics/openpi/setup/prepare_openpi.sh) creates the model
 environment. [`fetch_gcs_checkpoint.py`](../tools/fetch_gcs_checkpoint.py) pins
 each public checkpoint object by generation and verifies MD5 or CRC32C.
-[`convert_openpi.sh`](../recipes/robotics/convert_openpi.sh) runs the supplied
+[`convert_openpi.sh`](../recipes/robotics/openpi/setup/convert_openpi.sh) runs the supplied
 JAX-to-PyTorch converter on the CPU and copies normalization assets alongside
 the converted weights. The reviewed configurations contain both the source
 manifest digest and the converted weight digest.
@@ -101,13 +101,13 @@ JAX handles CPU tree operations; action inference uses HIP PyTorch, with all
 model parameters checked on the GPU.
 
 ```bash
-bash recipes/robotics/prepare_openpi.sh "$WORK_ROOT"
+bash recipes/robotics/openpi/setup/prepare_openpi.sh "$WORK_ROOT"
 for model in pi0 pi05; do
   "$WORK_ROOT/envs/openvla/bin/python" tools/fetch_gcs_checkpoint.py \
     --bucket openpi-assets --prefix "checkpoints/${model}_base" --model "$model" \
     --models-root "$MODEL_ROOT" --output "$WORK_ROOT/artifacts/$model-checkpoint.json"
 done
-bash recipes/robotics/convert_openpi.sh "$WORK_ROOT" "$MODEL_ROOT"
+bash recipes/robotics/openpi/setup/convert_openpi.sh "$WORK_ROOT" "$MODEL_ROOT"
 bash recipes/common/run_serving_job.sh "$WORK_ROOT" "$MODEL_ROOT" "$DATA_ROOT" pi0
 # Submit pi05 after pi0 finishes, using the same command with pi05 as the last argument.
 ```
@@ -115,8 +115,8 @@ bash recipes/common/run_serving_job.sh "$WORK_ROOT" "$MODEL_ROOT" "$DATA_ROOT" p
 ## FastWAM and DiT4DiT
 
 The serving adapters are
-[`fastwam_serve.py`](../recipes/robotics/fastwam_serve.py) and
-[`dit4dit_serve.py`](../recipes/robotics/dit4dit_serve.py). Their environments are
+[`fastwam_serve.py`](../recipes/robotics/faster-action-models/serving/fastwam_serve.py) and
+[`dit4dit_serve.py`](../recipes/robotics/faster-action-models/serving/dit4dit_serve.py). Their environments are
 recorded in [FastWAM](../configs/environments/fastwam-instinct.txt) and
 [DiT4DiT](../configs/environments/dit4dit-instinct.txt) package locks. The reviewed
 runs reused an existing isolated ROCm base and dependency overlays without
@@ -154,14 +154,14 @@ this case. DiT4DiT processes the language instruction through its native model.
 
 ## Octo
 
-The [Octo adapter](../recipes/robotics/octo_serve.py) retains native
+The [Octo adapter](../recipes/robotics/octo/serving/octo_serve.py) retains native
 `OctoModel.sample_actions` and uses the pinned OpenPI WebSocket transport. It
 checks the serialized example batch released with `octo-base-1.5`, seed 42 and
 `bridge_dataset` normalization. This establishes serving through an adapter;
 Octo does not supply this server integration.
 
 The reviewed stack uses JAX and ROCm plugins 0.4.35, Flax 0.8.5 and ROCm module
-6.3.4. The [environment recipe](../recipes/robotics/prepare_octo.sh) installs this
+6.3.4. The [environment recipe](../recipes/robotics/octo/setup/prepare_octo.sh) installs this
 stack separately. Its JAX line follows the [AMD installation guide](https://rocm.docs.amd.com/projects/install-on-linux/en/docs-6.4.1/install/3rd-party/jax-install.html).
 The adapter restores the removed `jax.random.KeyArray` type alias for the older
 Octo source. TensorFlow is restricted to CPU utility work; the parameters and
@@ -170,7 +170,7 @@ generic name `AMD Radeon Graphics`, hardware identification also checks the
 `rocminfo` marketing name and `gfx942` ISA.
 
 ```bash
-bash recipes/robotics/prepare_octo.sh "$WORK_ROOT"
+bash recipes/robotics/octo/setup/prepare_octo.sh "$WORK_ROOT"
 # Acquire the pinned Octo checkpoint with fetch_model_snapshot.py, using --model octo.
 bash recipes/common/run_serving_job.sh "$WORK_ROOT" "$MODEL_ROOT" "$DATA_ROOT" octo
 ```
@@ -184,12 +184,12 @@ downloads a bounded publisher dataset subset and the matching checkpoints.
 [`prepare_recorded_driving_case.py`](../tools/prepare_recorded_driving_case.py)
 extracts the selected log without changing its observations.
 
-[DiffusionDrive](../recipes/driving/diffusiondrive_serve.py) uses the native
+[DiffusionDrive](../recipes/driving/diffusiondrive/serving/diffusiondrive_serve.py) uses the native
 camera, LiDAR and vehicle-status feature builders before transport, followed by
 `Agent.forward` on the GPU. It retains the supplied model configuration and
 clustered trajectory anchors. Its eight future poses span four seconds.
 
-[AutoVLA](../recipes/driving/autovla_serve.py) uses the native recorded-driving
+[AutoVLA](../recipes/driving/autovla/serving/autovla_serve.py) uses the native recorded-driving
 feature builder and the camera-path extraction from the supplied nuPlan
 preprocessor. The model reads three camera views, each with four frames. It
 uses the published inference configuration: CoT enabled, `max_length=2048`,
@@ -197,7 +197,7 @@ temperature 0.01, top-k 0 and top-p 1. LoRA is disabled, matching the publisher'
 released-checkpoint evaluation command. Ten future poses span five seconds.
 
 Both adapters expose native policy inference through the pinned OpenPI WebSocket
-transport. The [NAVSIM setup recipe](../recipes/driving/prepare_navsim.sh) creates the
+transport. The [NAVSIM setup recipe](../recipes/driving/_shared/navsim/setup/prepare_navsim.sh) creates the
 isolated environment. Package versions are in the [NAVSIM environment lock](../configs/environments/navsim-instinct.txt).
 The trusted publisher Lightning files require `weights_only=False` with the
 selected PyTorch version; their state-dict loads are checked for missing and
@@ -211,13 +211,13 @@ bash recipes/common/run_serving_job.sh "$WORK_ROOT" "$MODEL_ROOT" "$DATA_ROOT" d
 
 ## SimLingo
 
-The [SimLingo environment recipe](../recipes/driving/prepare_simlingo.sh) uses
+The [SimLingo environment recipe](../recipes/driving/simlingo/setup/prepare_simlingo.sh) uses
 PyTorch 2.5.0+rocm6.2, ROCm module 6.2.4 and complete CPython 3.10.19. Python is
 installed in disposable storage from a checksum-pinned standalone release;
 the host Python is unchanged. CARLA 0.9.15 is a client-side utility dependency.
 This case runs the learned policy and does not start a CARLA simulator.
 
-The [input preparation](../recipes/driving/prepare_simlingo_input.py) uses the
+The [input preparation](../recipes/driving/simlingo/setup/prepare_simlingo_input.py) uses the
 publisher's `Data_Driving` dataset and `DataModule.dl_collate_fn`. The selected
 recorded route is `Town10_Rep0_Town10HD_Scenario4_28_route0_01_12_02_13_38`,
 sample 0, measurement `0010.json.gz`. Image augmentation, QA and commentary
@@ -225,7 +225,7 @@ sampling are disabled for this driving-only case. The input contains only the
 native inference prompt, with no training answer. Its camera tensor is
 `[1,1,2,3,448,448]`: one observation, split into two image patches.
 
-The [serving adapter](../recipes/driving/simlingo_serve.py) loads the released
+The [serving adapter](../recipes/driving/simlingo/serving/simlingo_serve.py) loads the released
 checkpoint strictly, keeps native language generation enabled with its
 100-token limit, and returns waypoints and route predictions. Parameters use
 BF16 with BF16 autocast. The [package lock](../configs/environments/simlingo-instinct.txt)
@@ -234,16 +234,16 @@ This input came from a training route and establishes execution, without a
 held-out quality claim.
 
 ```bash
-bash recipes/driving/prepare_simlingo.sh "$WORK_ROOT"
-"$WORK_ROOT/envs/simlingo310/bin/python" recipes/driving/prepare_simlingo_input.py \
+bash recipes/driving/simlingo/setup/prepare_simlingo.sh "$WORK_ROOT"
+"$WORK_ROOT/envs/simlingo310/bin/python" recipes/driving/simlingo/setup/prepare_simlingo_input.py \
   --work-root "$WORK_ROOT" --models-root "$MODEL_ROOT" --data-root "$DATA_ROOT"
 bash recipes/common/run_serving_job.sh "$WORK_ROOT" "$MODEL_ROOT" "$DATA_ROOT" simlingo
 ```
 
 ## GR00T N1.7
 
-The [environment recipe](../recipes/robotics/prepare_groot.sh) and
-[native ZMQ adapter](../recipes/robotics/groot_serve.py) exercise the publisher's
+The [environment recipe](../recipes/robotics/groot/setup/prepare_groot.sh) and
+[native ZMQ adapter](../recipes/robotics/groot/serving/groot_serve.py) exercise the publisher's
 `PolicyServer` and `Gr00tPolicy.get_action`. Both GR00T and its Cosmos-Reason2-2B
 backbone use released weights. Strict loading checks reject missing, unexpected
 or mismatched parameters; the upstream CI weight-skipping flag is disabled.
@@ -255,7 +255,7 @@ FlashAttention. This fixture establishes the API path, without a robot task
 success or throughput claim.
 
 ```bash
-bash recipes/robotics/prepare_groot.sh "$WORK_ROOT"
+bash recipes/robotics/groot/setup/prepare_groot.sh "$WORK_ROOT"
 "$WORK_ROOT/envs/groot/bin/python" tools/check_serving_asset_access.py \
   --models-root "$MODEL_ROOT" --output "$WORK_ROOT/artifacts/access-recheck.json"
 "$WORK_ROOT/envs/groot/bin/python" tools/fetch_model_snapshot.py \
@@ -269,7 +269,7 @@ bash recipes/common/run_serving_job.sh "$WORK_ROOT" "$MODEL_ROOT" "$DATA_ROOT" g
 
 ## Alpamayo models
 
-The [serving adapter](../recipes/driving/alpamayo_serve.py) sends prepared model
+The [serving adapter](../recipes/driving/_shared/alpamayo/serving/alpamayo_serve.py) sends prepared model
 inputs over the pinned OpenPI WebSocket transport. Each request runs the native
 trajectory sampler and returns predicted positions and rotations. Three
 requests passed on one Instinct for Edge, 1.5 and Super, with BF16 weights and SDPA.
@@ -298,8 +298,8 @@ python3 tools/check_serving_asset_access.py --models-root "$MODEL_ROOT" \
 # First acquire the pinned sources and checkpoints using the initial smoke recipe.
 # Then prepare the model environments and recorded inputs.
 bash recipes/common/prepare_envs.sh "$WORK_ROOT"
-bash recipes/driving/prepare_alpamayo_input.sh "$WORK_ROOT" "$MODEL_ROOT" "$DATA_ROOT"
-bash recipes/driving/prepare_alpamayo_full.sh "$WORK_ROOT"
+bash recipes/driving/_shared/alpamayo/setup/prepare_alpamayo_input.sh "$WORK_ROOT" "$MODEL_ROOT" "$DATA_ROOT"
+bash recipes/driving/_shared/alpamayo/setup/prepare_alpamayo_full.sh "$WORK_ROOT"
 export LD_LIBRARY_PATH="$(dirname "$(g++ -print-file-name=libatomic.so.1)"):${LD_LIBRARY_PATH:-}"
 "$WORK_ROOT/envs/alpamayo-full/bin/python" tools/prepare_alpamayo_full_inputs.py \
   --work-root "$WORK_ROOT" --models-root "$MODEL_ROOT" --data-root "$DATA_ROOT"
@@ -325,12 +325,12 @@ UniDriveVLA uses its native planning head. Neither check measures driving qualit
 The [native preparation and serving recipe](../recipes/driving/native/README.md)
 contains installation, source/checkpoint pins, real-data preparation, required
 HIP/runtime fixes and sequential execution commands. Model-specific input profiles
-are in [UniDriveVLA](../recipes/driving/unidrivevla.md) and
-[OpenDriveVLA](../recipes/driving/opendrivevla.md).
+are in [UniDriveVLA](../recipes/driving/unidrivevla/README.md) and
+[OpenDriveVLA](../recipes/driving/opendrivevla/README.md).
 
 ## SmolVLA
 
-The [native Zenoh recipe](../recipes/robotics/lerobot.md#native-zenoh-serving)
+The [native Zenoh recipe](../recipes/robotics/smolvla/README.md#native-zenoh-serving)
 uses the real PickPlace observation,
 strict trained-weight loading, the publisher server/client and saved processors.
 Two native warmup calls precede three independent real-observation requests.
@@ -344,8 +344,8 @@ with finite loss and gradients, save the adapted parameters and reload them
 for inference. Models with unresolved checkpoint or input access remain blocked.
 Pretraining is outside this project.
 
-The [Octo recipe](../recipes/robotics/octo.md#bounded-fine-tuning-check)
+The [Octo recipe](../recipes/robotics/octo/README.md#bounded-fine-tuning-check)
 contains the bounded adaptation command and acceptance checks.
 
-The [GR00T DROID fine-tuning recipe](../recipes/robotics/groot.md#bounded-droid-fine-tuning)
+The [GR00T DROID fine-tuning recipe](../recipes/robotics/groot/README.md#bounded-droid-fine-tuning)
 also passed three native updates, save/reload checks and post-training inference.

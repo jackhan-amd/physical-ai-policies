@@ -13,27 +13,27 @@ Instinct coverage and [project scope](project-scope.md) for the two execution tr
 
 | Family | Role | Recipe |
 |---|---|---|
-| OpenVLA | Language-conditioned manipulation | [OpenVLA](../recipes/robotics/openvla.md) |
-| SmolVLA | Compact robot VLA through LeRobot | [LeRobot](../recipes/robotics/lerobot.md) |
-| Isaac GR00T N1.7 | Policy with embodiment-specific inputs and actions | [GR00T](../recipes/robotics/groot.md) |
+| OpenVLA | Language-conditioned manipulation | [OpenVLA](../recipes/robotics/openvla/README.md) |
+| SmolVLA | Compact robot VLA through LeRobot | [LeRobot](../recipes/robotics/smolvla/README.md) |
+| Isaac GR00T N1.7 | Policy with embodiment-specific inputs and actions | [GR00T](../recipes/robotics/groot/README.md) |
 
 ### Flow-matching VLAs
 
 | Family | Role | Recipe |
 |---|---|---|
-| pi0 and pi0.5 | Flow-matching robot action policies | [OpenPI](../recipes/robotics/openpi.md) |
+| pi0 and pi0.5 | Flow-matching robot action policies | [OpenPI](../recipes/robotics/openpi/README.md) |
 
 ### Generalist policy baseline
 
 | Family | Role | Recipe |
 |---|---|---|
-| Octo | Generalist policy baseline with a JAX implementation | [Octo](../recipes/robotics/octo.md) |
+| Octo | Generalist policy baseline with a JAX implementation | [Octo](../recipes/robotics/octo/README.md) |
 
 ### World action models
 
 | Family | Role | Recipe |
 |---|---|---|
-| FastWAM and DiT4DiT | World action model inference | [Faster action models](../recipes/robotics/faster-action-models.md) |
+| FastWAM and DiT4DiT | World action model inference | [Faster action models](../recipes/robotics/faster-action-models/README.md) |
 
 Base checkpoints help exercise model APIs or prepare adaptation. Task success
 needs a checkpoint trained for the selected robot, normalization and environment.
@@ -45,24 +45,24 @@ Keep the number of predicted actions distinct from the actions actually executed
 
 | Family | Role | Recipe |
 |---|---|---|
-| Alpamayo 2 Edge | Compact reasoning and trajectory generation | [Edge](../recipes/driving/alpamayo2-edge.md) |
-| Alpamayo 1.5 | Reasoning, navigation guidance and trajectory generation | [1.5](../recipes/driving/alpamayo1.5.md) |
-| Alpamayo 2 Super | Larger reasoning model with a trained trajectory expert | [Super](../recipes/driving/alpamayo2.md) |
-| AutoVLA | Trajectory generation with adaptive reasoning | [AutoVLA](../recipes/driving/autovla.md) |
+| Alpamayo 2 Edge | Compact reasoning and trajectory generation | [Edge](../recipes/driving/alpamayo-2-edge/README.md) |
+| Alpamayo 1.5 | Reasoning, navigation guidance and trajectory generation | [1.5](../recipes/driving/alpamayo-1.5/README.md) |
+| Alpamayo 2 Super | Larger reasoning model with a trained trajectory expert | [Super](../recipes/driving/alpamayo-2-super/README.md) |
+| AutoVLA | Trajectory generation with adaptive reasoning | [AutoVLA](../recipes/driving/autovla/README.md) |
 
 ### VLA policies
 
 | Family | Role | Recipe |
 |---|---|---|
-| UniDriveVLA | Driving understanding, perception and planning experts | [UniDriveVLA](../recipes/driving/unidrivevla.md) |
-| OpenDriveVLA | Driving VLA with 3D perception context | [OpenDriveVLA](../recipes/driving/opendrivevla.md) |
-| SimLingo | Language-conditioned driving with a CARLA evaluation path | [SimLingo](../recipes/driving/simlingo.md) |
+| UniDriveVLA | Driving understanding, perception and planning experts | [UniDriveVLA](../recipes/driving/unidrivevla/README.md) |
+| OpenDriveVLA | Driving VLA with 3D perception context | [OpenDriveVLA](../recipes/driving/opendrivevla/README.md) |
+| SimLingo | Language-conditioned driving with a CARLA evaluation path | [SimLingo](../recipes/driving/simlingo/README.md) |
 
 ### Planner baseline
 
 | Family | Role | Recipe |
 |---|---|---|
-| DiffusionDrive | Diffusion planner baseline without language reasoning | [DiffusionDrive](../recipes/driving/diffusiondrive.md) |
+| DiffusionDrive | Diffusion planner baseline without language reasoning | [DiffusionDrive](../recipes/driving/diffusiondrive/README.md) |
 
 Alpamayo 2 Edge uses PyTorch SDPA by default. Alpamayo 1.5, AutoVLA and the larger
 Super model provide other reasoning-policy configurations. Their reviewed
@@ -77,7 +77,7 @@ for ROCm; an available checkpoint does not establish AMD execution support.
 ## Scope boundary
 
 Vista and Cosmos environment prediction belong in
-[robotics-worldmodels](https://github.com/jackhan-amd/robotics-worldmodels). Models that map observations to robot actions or vehicle trajectories
+[physical-ai-worldmodels](https://github.com/jackhan-amd/physical-ai-worldmodels). Models that map observations to robot actions or vehicle trajectories
 belong here. Hybrid systems can use both repositories, with a separate result
 for each timing boundary. Historical MILE work can be linked after a provenance
 review; no MILE measurements have been imported into this catalog.

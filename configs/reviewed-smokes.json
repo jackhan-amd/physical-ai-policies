@@ -5,7 +5,7 @@
       "model": "smolvla",
       "reviewed_on": "2026-12-15",
       "source_commit": "aa0428e97b1cb2e31e4a5215d93f6972fab59cee",
-      "adapter": "recipes/robotics/smolvla_smoke.py",
+      "adapter": "recipes/robotics/smolvla/inference/smolvla_smoke.py",
       "adapter_sha256": "a6a48426f56943fe776f3f2ba62e34c05f8567d6dc50ae888183e8549552b43d",
       "hardware": {
         "device": "AMD Instinct",
@@ -115,7 +115,7 @@
       "model": "alpamayo-2-edge",
       "reviewed_on": "2026-12-15",
       "source_commit": "02f55a7aeabc1a2b9f7a80445c08e40bddc89f5e",
-      "adapter": "recipes/driving/alpamayo_fixture_smoke.py",
+      "adapter": "recipes/driving/_shared/alpamayo/inference/alpamayo_fixture_smoke.py",
       "adapter_sha256": "ae830434b50e28c58dcddaa1b6ada7654a3ef61b58c256c7efce20176f4dd558",
       "hardware": {
         "device": "AMD Instinct",
@@ -213,7 +213,7 @@
       "model": "openvla",
       "reviewed_on": "2026-12-15",
       "source_commit": "c8f03f48af692657d3060c19588038c7220e9af9",
-      "adapter": "recipes/robotics/openvla_serve.py",
+      "adapter": "recipes/robotics/openvla/serving/openvla_serve.py",
       "adapter_sha256": "f328fd3b1302d160fd82fbf22d0362183b8f82c03c0cae102148d380645e0eb3",
       "hardware": {
         "device": "AMD Instinct",
@@ -282,7 +282,7 @@
       "model": "fastwam",
       "reviewed_on": "2026-12-15",
       "source_commit": "a5fa73101988870e51f04fe1e7be5da56dda3841",
-      "adapter": "recipes/robotics/fastwam_serve.py",
+      "adapter": "recipes/robotics/faster-action-models/serving/fastwam_serve.py",
       "adapter_sha256": "d9959d6476e7c93d4fcf6eaddc77fde36ba7ac1ec35c027aad4e1ac301f26126",
       "hardware": {
         "device": "AMD Instinct",
@@ -363,7 +363,7 @@
       "model": "dit4dit",
       "reviewed_on": "2026-12-15",
       "source_commit": "a5fa73101988870e51f04fe1e7be5da56dda3841",
-      "adapter": "recipes/robotics/dit4dit_serve.py",
+      "adapter": "recipes/robotics/faster-action-models/serving/dit4dit_serve.py",
       "adapter_sha256": "6b9b2971af84592cb3187c1820439c00de5e608de4ac9d8c1ac4cf72b459db1d",
       "hardware": {
         "device": "AMD Instinct",
@@ -440,7 +440,7 @@
       "model": "pi0",
       "reviewed_on": "2026-12-15",
       "source_commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
-      "adapter": "recipes/robotics/openpi_serve.py",
+      "adapter": "recipes/robotics/openpi/serving/openpi_serve.py",
       "adapter_sha256": "4359d41528e0b5ae555b140bf19787e8a0aa91dde0ee417a22e55028eaaf3376",
       "hardware": {
         "device": "AMD Instinct",
@@ -467,7 +467,7 @@
         "config": "pi0_aloha",
         "precision": "bfloat16",
         "backend": "CPU",
-        "recipe": "recipes/robotics/convert_openpi.sh",
+        "recipe": "recipes/robotics/openpi/setup/convert_openpi.sh",
         "recipe_sha256": "15a6e771eb8707466f3170f38873f56258f14711eb302ddd3ed59ecd41e0d8f9"
       },
       "input": {
@@ -548,7 +548,7 @@
       "model": "pi05",
       "reviewed_on": "2026-12-15",
       "source_commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
-      "adapter": "recipes/robotics/openpi_serve.py",
+      "adapter": "recipes/robotics/openpi/serving/openpi_serve.py",
       "adapter_sha256": "4359d41528e0b5ae555b140bf19787e8a0aa91dde0ee417a22e55028eaaf3376",
       "hardware": {
         "device": "AMD Instinct",
@@ -575,7 +575,7 @@
         "config": "pi05_aloha",
         "precision": "bfloat16",
         "backend": "CPU",
-        "recipe": "recipes/robotics/convert_openpi.sh",
+        "recipe": "recipes/robotics/openpi/setup/convert_openpi.sh",
         "recipe_sha256": "15a6e771eb8707466f3170f38873f56258f14711eb302ddd3ed59ecd41e0d8f9"
       },
       "input": {
@@ -656,7 +656,7 @@
       "model": "octo",
       "reviewed_on": "2026-12-15",
       "source_commit": "241fb3514b7c40957a86d869fecb7c7fc353f540",
-      "adapter": "recipes/robotics/octo_serve.py",
+      "adapter": "recipes/robotics/octo/serving/octo_serve.py",
       "adapter_sha256": "78fa9d81bb866abf4662f675097131638920671d0c54520efc75220da51e18e8",
       "hardware": {
         "device": "AMD Instinct",
@@ -812,7 +812,7 @@
       "model": "diffusiondrive",
       "reviewed_on": "2026-12-15",
       "source_commit": "9b52ed0ec06b073d82d6f392ab084c7b301c8681",
-      "adapter": "recipes/driving/diffusiondrive_serve.py",
+      "adapter": "recipes/driving/diffusiondrive/serving/diffusiondrive_serve.py",
       "adapter_sha256": "4022701f4f541a946a8df6d9d006dc6719b99c7ce3609056dbda3e3170f3ba14",
       "hardware": {
         "device": "AMD Instinct",
@@ -962,7 +962,7 @@
       "model": "autovla",
       "reviewed_on": "2026-12-15",
       "source_commit": "ba34eed74ce6729e7986592d0e66cbaca397b4fa",
-      "adapter": "recipes/driving/autovla_serve.py",
+      "adapter": "recipes/driving/autovla/serving/autovla_serve.py",
       "adapter_sha256": "c717df233fc1d3cfebfa6ddc177e9e5db8d4ee32d6bf4185bd0c3b8eef1788ba",
       "hardware": {
         "device": "AMD Instinct",
@@ -1098,7 +1098,7 @@
       "model": "simlingo",
       "reviewed_on": "2026-12-15",
       "source_commit": "743b243afd6cf5ff51b9fa1f8cac86f22d569684",
-      "adapter": "recipes/driving/simlingo_serve.py",
+      "adapter": "recipes/driving/simlingo/serving/simlingo_serve.py",
       "adapter_sha256": "84849fd3e8f2219189e6237666a0c46167910d76672f157e3bb00b7e4f87a007",
       "hardware": {
         "device": "AMD Instinct",
@@ -1148,7 +1148,7 @@
         "qa": false,
         "commentary": false,
         "inference_prompt_only": true,
-        "preparation_adapter": "recipes/driving/prepare_simlingo_input.py",
+        "preparation_adapter": "recipes/driving/simlingo/setup/prepare_simlingo_input.py",
         "preparation_sha256": "989d9fc4d3cf5155d6e71c7d2ce601a8a55de80ee9e8f011c95980908511a055"
       },
       "parameters": {
@@ -1248,7 +1248,7 @@
       "model": "octo",
       "reviewed_on": "2026-12-15",
       "source_commit": "241fb3514b7c40957a86d869fecb7c7fc353f540",
-      "adapter": "recipes/robotics/octo_finetune_smoke.py",
+      "adapter": "recipes/robotics/octo/finetuning/octo_finetune_smoke.py",
       "adapter_sha256": "db587aeb86994bed6cbf0fff7ad504ee088e83bebe1c487acce841b4e4092848",
       "hardware": {
         "device": "AMD Instinct",
@@ -1482,7 +1482,7 @@
       "model": "groot-n1.7",
       "reviewed_on": "2026-12-15",
       "source_commit": "83485ee431d67abd90f3d7032e917df368bef05f",
-      "adapter": "recipes/robotics/groot_serve.py",
+      "adapter": "recipes/robotics/groot/serving/groot_serve.py",
       "adapter_sha256": "620c0c971102838c499e13ae2b35a4b7fb203488ca241c406dfea241a9fb1e62",
       "hardware": {
         "device": "AMD Instinct",
@@ -1737,7 +1737,7 @@
       "model": "alpamayo-2-edge",
       "reviewed_on": "2026-12-15",
       "source_commit": "02f55a7aeabc1a2b9f7a80445c08e40bddc89f5e",
-      "adapter": "recipes/driving/alpamayo_serve.py",
+      "adapter": "recipes/driving/_shared/alpamayo/serving/alpamayo_serve.py",
       "adapter_sha256": "8850511c644744dd91fe94d15cb6b48d5a75a272068bbbca93e1d7a2644b3baa",
       "hardware": {
         "device": "AMD Instinct",
@@ -2220,7 +2220,7 @@
       "model": "alpamayo-2-super",
       "reviewed_on": "2026-12-15",
       "source_commit": "59776920bbd981f2c989213bba5ee8594e71ed1d",
-      "adapter": "recipes/driving/alpamayo_serve.py",
+      "adapter": "recipes/driving/_shared/alpamayo/serving/alpamayo_serve.py",
       "adapter_sha256": "8850511c644744dd91fe94d15cb6b48d5a75a272068bbbca93e1d7a2644b3baa",
       "hardware": {
         "device": "AMD Instinct",
@@ -3002,7 +3002,7 @@
       "model": "alpamayo-1.5",
       "reviewed_on": "2026-12-15",
       "source_commit": "36aeb4c5938cbc2eb2aed33b22434773da4ab639",
-      "adapter": "recipes/driving/alpamayo_serve.py",
+      "adapter": "recipes/driving/_shared/alpamayo/serving/alpamayo_serve.py",
       "adapter_sha256": "8850511c644744dd91fe94d15cb6b48d5a75a272068bbbca93e1d7a2644b3baa",
       "hardware": {
         "device": "AMD Instinct",
@@ -3356,9 +3356,9 @@
       "model": "unidrivevla",
       "reviewed_on": "2026-12-15",
       "source_commit": "9ab5308c8146cd1124d11cbc315144852b56b5bb",
-      "adapter": "recipes/driving/unidrive_serve.py",
+      "adapter": "recipes/driving/unidrivevla/serving/unidrive_serve.py",
       "adapter_sha256": "df4ead22185ece6a4a0749e130187abb27d23d459376e6e1b2428587b6895b43",
-      "launcher": "recipes/driving/run_unidrive_serving.sh",
+      "launcher": "recipes/driving/unidrivevla/serving/run_unidrive_serving.sh",
       "launcher_sha256": "4d07d914a6995fcfaf5d36cb69d8b2218d185c4811bbcfc0c4e1d95753646483",
       "hardware": {
         "device": "AMD Instinct",
@@ -4347,8 +4347,8 @@
         "attention": "Official Triton AMD forward backend in eval mode; training dropout support not validated",
         "geometry": "Isolated GEOS runtime for Shapely1.8.5 on Python3.12",
         "source_patches": [
-          "recipes/driving/patches/mmcv-carafe-hip-half.patch",
-          "recipes/driving/patches/unidrive-aggregation-hip-filenames.patch"
+          "recipes/driving/unidrivevla/patches/mmcv-carafe-hip-half.patch",
+          "recipes/driving/unidrivevla/patches/unidrive-aggregation-hip-filenames.patch"
         ]
       },
       "workflows": {
@@ -4390,9 +4390,9 @@
       "model": "opendrivevla",
       "reviewed_on": "2026-12-15",
       "source_commit": "10e8095bc618d508cb70cca37b6956ac4db6e9f3",
-      "adapter": "recipes/driving/opendrive_serve.py",
+      "adapter": "recipes/driving/opendrivevla/serving/opendrive_serve.py",
       "adapter_sha256": "9d22fbcec00591203e39c26ce4af499d42644afb6690482f23a32e9435d6e0d3",
-      "launcher": "recipes/driving/run_opendrive_serving.sh",
+      "launcher": "recipes/driving/opendrivevla/serving/run_opendrive_serving.sh",
       "launcher_sha256": "64281aec4ab776dcad59a51a8a6a1c85f4826b3b664675c45019bb227d98b618",
       "hardware": {
         "device": "AMD Instinct",
@@ -4977,7 +4977,7 @@
         "preprocessing": "Publisher dataset and collator outside request timing; vision and text generation inside"
       },
       "workaround": {
-        "source_patch": "recipes/driving/patches/opendrive-mmcv-carafe-hip-half.patch",
+        "source_patch": "recipes/driving/opendrivevla/patches/opendrive-mmcv-carafe-hip-half.patch",
         "runtime_environment": {
           "MIOPEN_DISABLE_CACHE": "1",
           "MIOPEN_FIND_MODE": "FAST"
@@ -5025,9 +5025,9 @@
       "model": "groot-n1.7",
       "reviewed_on": "2026-12-15",
       "source_commit": "83485ee431d67abd90f3d7032e917df368bef05f",
-      "adapter": "recipes/robotics/groot_finetune_smoke.py",
+      "adapter": "recipes/robotics/groot/finetuning/groot_finetune_smoke.py",
       "adapter_sha256": "44d68fa91bddfb4ff9ec5608946f8f2dc18ea3ff72328928e7a7928423f03ae3",
-      "launcher": "recipes/robotics/run_groot_finetune_job.sh",
+      "launcher": "recipes/robotics/groot/finetuning/run_groot_finetune_job.sh",
       "launcher_sha256": "14dc6238dd245bb6389f0a08b81d7aa09ca56f0a6b80a68ac373129ab849c40b",
       "hardware": {
         "device": "AMD Instinct",
@@ -5677,9 +5677,9 @@
       "model": "pi0",
       "reviewed_on": "2026-12-15",
       "source_commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
-      "adapter": "recipes/robotics/openpi_finetune_smoke.py",
+      "adapter": "recipes/robotics/openpi/finetuning/openpi_finetune_smoke.py",
       "adapter_sha256": "5cc36b1153cd7d85f52a7552d6a9a46f42dd49048cb34062a8c275bf5e4701b9",
-      "launcher": "recipes/robotics/run_openpi_finetune_job.sh",
+      "launcher": "recipes/robotics/openpi/finetuning/run_openpi_finetune_job.sh",
       "launcher_sha256": "e8e85732d4b52d97cb86a6568962b0e560ac37aa79e62389bc5a132268cadcb6",
       "hardware": {
         "device": "AMD Instinct",
@@ -5841,9 +5841,9 @@
       "model": "pi05",
       "reviewed_on": "2026-12-15",
       "source_commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
-      "adapter": "recipes/robotics/openpi_finetune_smoke.py",
+      "adapter": "recipes/robotics/openpi/finetuning/openpi_finetune_smoke.py",
       "adapter_sha256": "5cc36b1153cd7d85f52a7552d6a9a46f42dd49048cb34062a8c275bf5e4701b9",
-      "launcher": "recipes/robotics/run_openpi_finetune_job.sh",
+      "launcher": "recipes/robotics/openpi/finetuning/run_openpi_finetune_job.sh",
       "launcher_sha256": "e8e85732d4b52d97cb86a6568962b0e560ac37aa79e62389bc5a132268cadcb6",
       "hardware": {
         "device": "AMD Instinct",
@@ -6052,9 +6052,9 @@
       "model": "smolvla",
       "reviewed_on": "2026-12-15",
       "source_commit": "aa0428e97b1cb2e31e4a5215d93f6972fab59cee",
-      "adapter": "recipes/robotics/smolvla_serve.py",
+      "adapter": "recipes/robotics/smolvla/serving/smolvla_serve.py",
       "adapter_sha256": "90e66710d319c6808ae9456f96bb7876c3963b97fde2e5f5c349b157d25dd4d3",
-      "launcher": "recipes/robotics/run_smolvla_serving.sh",
+      "launcher": "recipes/robotics/smolvla/serving/run_smolvla_serving.sh",
       "launcher_sha256": "9d450727cab493a1e54124679356034e13f7cda31b065443e7effb9f4f8d782d",
       "hardware": {
         "device": "AMD Instinct",
@@ -6393,11 +6393,11 @@
       "reviewed_on": "2026-12-15",
       "source_commit": "a5fa73101988870e51f04fe1e7be5da56dda3841",
       "native_source_path": "FastWAM/src/fastwam",
-      "adapter": "recipes/robotics/fastwam_finetune_smoke.py",
+      "adapter": "recipes/robotics/faster-action-models/finetuning/fastwam_finetune_smoke.py",
       "adapter_sha256": "5f87b627490555948fee9ffaec79ab21ba7a635fa5296738a0bcd121c898dd0f",
-      "launcher": "recipes/robotics/run_fastwam_finetune_job.sh",
+      "launcher": "recipes/robotics/faster-action-models/finetuning/run_fastwam_finetune_job.sh",
       "launcher_sha256": "4fd59ca611fde7e2936a47493d3575580f837fc86ce26fb47c7737eba68d4fd3",
-      "configuration_helper": "recipes/robotics/fastwam_training_config.py",
+      "configuration_helper": "recipes/robotics/faster-action-models/finetuning/fastwam_training_config.py",
       "configuration_helper_sha256": "0cf1f0964eecc347364ca07d3b62885127a4c488fa59135a11312015c67aba6b",
       "hardware": {
         "device": "AMD Instinct",
@@ -6859,7 +6859,7 @@
         ]
       },
       "workaround": {
-        "source_patch": "recipes/robotics/patches/fastwam-single-gpu-logging.patch",
+        "source_patch": "recipes/robotics/faster-action-models/patches/fastwam-single-gpu-logging.patch",
         "source_patch_sha256": "bdb71db0d00b707344c03c62dc575be5b2f018aab84f20d1dd32923c4a468773",
         "logging": "Guard optional DeepSpeed metadata for the documented direct one-GPU launcher",
         "python312": "Install local setuptools75.6.0 for the distutils import used by installed DeepSpeed metadata",
@@ -6899,7 +6899,7 @@
       "model": "dit4dit",
       "reviewed_on": "2026-12-15",
       "source_commit": "a5fa73101988870e51f04fe1e7be5da56dda3841",
-      "adapter": "recipes/robotics/dit4dit_finetune_smoke.py",
+      "adapter": "recipes/robotics/faster-action-models/finetuning/dit4dit_finetune_smoke.py",
       "hardware": {
         "device": "AMD Instinct",
         "architecture": "gfx942",
@@ -7200,15 +7200,15 @@
       "adapter_sha256": "67566e6159244c2d251a15b7e3b27ef02ce911120528c0b9cadb2400abf30670",
       "supporting_files": [
         {
-          "path": "recipes/robotics/dit4dit_training_config.py",
+          "path": "recipes/robotics/faster-action-models/finetuning/dit4dit_training_config.py",
           "sha256": "f5e01b9bee552da79b67c52cf15e3890b5d42dd35ccba2df3af55605b4508d6a"
         },
         {
-          "path": "recipes/robotics/run_dit4dit_finetune_job.sh",
+          "path": "recipes/robotics/faster-action-models/finetuning/run_dit4dit_finetune_job.sh",
           "sha256": "80a2b4ad693de8e2e989d4e8079030f573a85f1d661256db9c6d82db20376dc4"
         },
         {
-          "path": "recipes/robotics/dit4dit_training_input.py",
+          "path": "recipes/robotics/faster-action-models/finetuning/dit4dit_training_input.py",
           "sha256": "3a18e004eecd4b32d52332468829be322d9e1d5f3db89ffd157aee4651eab929"
         },
         {
@@ -7221,23 +7221,23 @@
       "model": "openvla",
       "reviewed_on": "2026-12-15",
       "source_commit": "c8f03f48af692657d3060c19588038c7220e9af9",
-      "adapter": "recipes/robotics/openvla_finetune_smoke.py",
+      "adapter": "recipes/robotics/openvla/finetuning/openvla_finetune_smoke.py",
       "adapter_sha256": "df26abd5f2eabb0a78c987184b905782b5e04ee210e6e2a5f21ff59cf0c4458b",
       "supporting_files": [
         {
-          "path": "recipes/robotics/run_openvla_finetune_job.sh",
+          "path": "recipes/robotics/openvla/finetuning/run_openvla_finetune_job.sh",
           "sha256": "4d30d1f58de88d6304e4526b2b31178998d800e3f67aa01104a27ef8d9e45779"
         },
         {
-          "path": "recipes/robotics/openvla_training_input.py",
+          "path": "recipes/robotics/openvla/finetuning/openvla_training_input.py",
           "sha256": "0eb6e4be8d51df24d58da3606b1ec096b5346c7af1d13d98bf575385177856e7"
         },
         {
-          "path": "recipes/robotics/prepare_openvla_finetune.sh",
+          "path": "recipes/robotics/openvla/finetuning/prepare_openvla_finetune.sh",
           "sha256": "1023fd91e15596fc0ea1640c2559ac20ac098105619e85664e61fac39334807a"
         },
         {
-          "path": "recipes/robotics/prepare_openvla_training_input.sh",
+          "path": "recipes/robotics/openvla/finetuning/prepare_openvla_training_input.sh",
           "sha256": "dffc68e88cd649d4cccbc7accbebfa6c33d8fd093ca9fc17380f4e99852d25a1"
         },
         {
@@ -7418,19 +7418,19 @@
       "model": "diffusiondrive",
       "reviewed_on": "2026-12-15",
       "source_commit": "9b52ed0ec06b073d82d6f392ab084c7b301c8681",
-      "adapter": "recipes/driving/diffusiondrive_finetune_smoke.py",
+      "adapter": "recipes/driving/diffusiondrive/finetuning/diffusiondrive_finetune_smoke.py",
       "adapter_sha256": "24ea2c865d740785470e9f46ceee661202a86b9dc9ea482c88fa484a6b328c9e",
       "supporting_files": [
         {
-          "path": "recipes/driving/run_diffusiondrive_finetune_job.sh",
+          "path": "recipes/driving/diffusiondrive/finetuning/run_diffusiondrive_finetune_job.sh",
           "sha256": "3c0951bfe93bc15257dad8f7bd8e7e368ee888f5a178caeffb5e265c53e534fe"
         },
         {
-          "path": "recipes/driving/diffusiondrive_training_input.py",
+          "path": "recipes/driving/diffusiondrive/finetuning/diffusiondrive_training_input.py",
           "sha256": "c6d45d13a5177b4ad7c80e75fb69bdf8fcefc3e76be4f6b05a7cfd9c1d65f861"
         },
         {
-          "path": "recipes/driving/prepare_diffusiondrive_training_input.sh",
+          "path": "recipes/driving/diffusiondrive/finetuning/prepare_diffusiondrive_training_input.sh",
           "sha256": "74a5a400ad0c875822e4aa002f72b9e2063b562836e47facbb3513c2fb9d5592"
         },
         {
@@ -9228,27 +9228,27 @@
       "model": "alpamayo-2-edge",
       "reviewed_on": "2026-12-15",
       "source_commit": "02f55a7aeabc1a2b9f7a80445c08e40bddc89f5e",
-      "adapter": "recipes/driving/alpamayo_edge_finetune_smoke.py",
+      "adapter": "recipes/driving/alpamayo-2-edge/finetuning/alpamayo_edge_finetune_smoke.py",
       "adapter_sha256": "8cf57eab6f230bfbc55c38a56edcf6a5cb4506ffdf64054859fa399bdc7d3f85",
       "supporting_files": [
         {
-          "path": "recipes/driving/run_alpamayo_edge_finetune_job.sh",
+          "path": "recipes/driving/alpamayo-2-edge/finetuning/run_alpamayo_edge_finetune_job.sh",
           "sha256": "06f688f5d145e7055c9ee3fc1493a8a743bb9a788fcf9099335dde49977d0bc0"
         },
         {
-          "path": "recipes/driving/alpamayo_edge_training_input.py",
+          "path": "recipes/driving/alpamayo-2-edge/finetuning/alpamayo_edge_training_input.py",
           "sha256": "824f93ee31e164b117671102faa3bf867b43964710a3ec50a3a098f912a44f63"
         },
         {
-          "path": "recipes/driving/prepare_alpamayo_edge_finetune.sh",
+          "path": "recipes/driving/alpamayo-2-edge/finetuning/prepare_alpamayo_edge_finetune.sh",
           "sha256": "6dc57e7da199de32442175af861a10cb11655e88f19a12b2f166499d22fb7150"
         },
         {
-          "path": "recipes/driving/prepare_alpamayo_edge_training_assets.sh",
+          "path": "recipes/driving/alpamayo-2-edge/finetuning/prepare_alpamayo_edge_training_assets.sh",
           "sha256": "562d09b1732e9f987666d2c2cdec5f81f2d0b9ef3ab23adf258ac79408e40219"
         },
         {
-          "path": "recipes/driving/prepare_alpamayo_edge_training_input.sh",
+          "path": "recipes/driving/alpamayo-2-edge/finetuning/prepare_alpamayo_edge_training_input.sh",
           "sha256": "a5b0f2a9f499c69af6a220317ba7c8eb7023d7368ef11d61d55a9585b6d51e4e"
         },
         {
@@ -10230,23 +10230,23 @@
       "model": "simlingo",
       "reviewed_on": "2026-12-15",
       "source_commit": "743b243afd6cf5ff51b9fa1f8cac86f22d569684",
-      "adapter": "recipes/driving/simlingo_finetune_smoke.py",
+      "adapter": "recipes/driving/simlingo/finetuning/simlingo_finetune_smoke.py",
       "adapter_sha256": "40a96e0a2ff95cea1833219220fc591c403018925ca6743fc88cf92371d03f6b",
       "supporting_files": [
         {
-          "path": "recipes/driving/run_simlingo_finetune_job.sh",
+          "path": "recipes/driving/simlingo/finetuning/run_simlingo_finetune_job.sh",
           "sha256": "2173bf9fac30563e413e8da0b07642b23e3bbf31913145e9d04f64ae3fbd1b47"
         },
         {
-          "path": "recipes/driving/prepare_simlingo_finetune.sh",
+          "path": "recipes/driving/simlingo/finetuning/prepare_simlingo_finetune.sh",
           "sha256": "25480ce957786ea32e28a50f7764dc532f9d7e95d69edf100acf52fd8e4994ba"
         },
         {
-          "path": "recipes/driving/prepare_simlingo_finetune_input.py",
+          "path": "recipes/driving/simlingo/finetuning/prepare_simlingo_finetune_input.py",
           "sha256": "0eef320df6882ad98d9ea0b88cd9b5f68b2debae3ebfea983ae67c88f5af2303"
         },
         {
-          "path": "recipes/driving/prepare_simlingo_finetune_input.sh",
+          "path": "recipes/driving/simlingo/finetuning/prepare_simlingo_finetune_input.sh",
           "sha256": "a6a686393c77672edb38b3abdfb53a65671d49489e3ca471e9c777af4c96e64c"
         },
         {
@@ -10493,27 +10493,27 @@
       "reviewed_on": "2026-12-15",
       "source_commit": "9596749e33552468f3ae70da8c237bdd0401e59a",
       "execution_source": "alpamayo2-super-training",
-      "adapter": "recipes/driving/alpamayo_super_finetune_smoke.py",
+      "adapter": "recipes/driving/alpamayo-2-super/finetuning/alpamayo_super_finetune_smoke.py",
       "adapter_sha256": "21b18b9bba9e6dc3fdf8f81ff8807db0e140db1caa23a2b24d031e5423b25271",
       "supporting_files": [
         {
-          "path": "recipes/driving/run_alpamayo_super_finetune_job.sh",
+          "path": "recipes/driving/alpamayo-2-super/finetuning/run_alpamayo_super_finetune_job.sh",
           "sha256": "b4f6b2633f5d11f84db51e0abe56590533c54d11931c58f965a89ed7ea4a3cdf"
         },
         {
-          "path": "recipes/driving/alpamayo_super_training_input.py",
+          "path": "recipes/driving/alpamayo-2-super/finetuning/alpamayo_super_training_input.py",
           "sha256": "272c94bb9f8f7f55a8721186b26bac6b9e1849485495fa5b0f7e0880835e4737"
         },
         {
-          "path": "recipes/driving/prepare_alpamayo_super_finetune.sh",
+          "path": "recipes/driving/alpamayo-2-super/finetuning/prepare_alpamayo_super_finetune.sh",
           "sha256": "58905854b444b6c508fcef6766eab2c2c42a9a5c9eef8cd1cae5fd7f702aab7a"
         },
         {
-          "path": "recipes/driving/prepare_alpamayo_super_training_assets.sh",
+          "path": "recipes/driving/alpamayo-2-super/finetuning/prepare_alpamayo_super_training_assets.sh",
           "sha256": "5717752164d57b4520a6460339422118d284d6e0e0025ff416f0124e59867505"
         },
         {
-          "path": "recipes/driving/prepare_alpamayo_super_training_input.sh",
+          "path": "recipes/driving/alpamayo-2-super/finetuning/prepare_alpamayo_super_training_input.sh",
           "sha256": "d8d26ab7523d0aa2630a5778912ecb62af89b93ddbb79f2d3fe4f36af4552975"
         },
         {
@@ -11635,27 +11635,27 @@
       "reviewed_on": "2026-12-15",
       "source_commit": "f3198c2f6158e1158ae8cb4fc7d7716bd25085bb",
       "execution_source": "alpamayo15-training",
-      "adapter": "recipes/driving/alpamayo15_finetune_smoke.py",
+      "adapter": "recipes/driving/alpamayo-1.5/finetuning/alpamayo15_finetune_smoke.py",
       "adapter_sha256": "bf5f66d4d98c728b0733bfb2d2bb74a129397025afab3f5bf6e8438f1a738910",
       "supporting_files": [
         {
-          "path": "recipes/driving/alpamayo15_training_input.py",
+          "path": "recipes/driving/alpamayo-1.5/finetuning/alpamayo15_training_input.py",
           "sha256": "76ad4d39941cbe1d570d3a4bfe6e867c39967eaf4938434b35693deb3ab483a3"
         },
         {
-          "path": "recipes/driving/prepare_alpamayo15_finetune.sh",
+          "path": "recipes/driving/alpamayo-1.5/finetuning/prepare_alpamayo15_finetune.sh",
           "sha256": "a1adc223107f6cd2732d5b824da95a4f993147ca243b555f0704b06dacce5ce7"
         },
         {
-          "path": "recipes/driving/prepare_alpamayo15_training_assets.sh",
+          "path": "recipes/driving/alpamayo-1.5/finetuning/prepare_alpamayo15_training_assets.sh",
           "sha256": "c81efc32addce7a7b21034a94c844c9756208d23b6bb28914e73d92b785229fc"
         },
         {
-          "path": "recipes/driving/prepare_alpamayo15_training_input.sh",
+          "path": "recipes/driving/alpamayo-1.5/finetuning/prepare_alpamayo15_training_input.sh",
           "sha256": "687b2e49e83fc65b729e56f8ac7284dc4328d06b70a0e9b17b0cfb5815e2a618"
         },
         {
-          "path": "recipes/driving/run_alpamayo15_finetune_job.sh",
+          "path": "recipes/driving/alpamayo-1.5/finetuning/run_alpamayo15_finetune_job.sh",
           "sha256": "555efae47904e64bd9e32e8eaca24b8a831b6e4785cfac212014ea3c1ae53cfc"
         },
         {
@@ -12429,27 +12429,27 @@
       "model": "autovla",
       "reviewed_on": "2026-12-15",
       "source_commit": "ba34eed74ce6729e7986592d0e66cbaca397b4fa",
-      "adapter": "recipes/driving/autovla_finetune_smoke.py",
+      "adapter": "recipes/driving/autovla/finetuning/autovla_finetune_smoke.py",
       "adapter_sha256": "084a51bcc054778a4029b1c12ac217ab07142fcd69bdf3d7ec59b4f6acca2e43",
       "supporting_files": [
         {
-          "path": "recipes/driving/autovla_training_input.py",
+          "path": "recipes/driving/autovla/finetuning/autovla_training_input.py",
           "sha256": "b9cdaf4407adcc1a1fd77fc92206a1ce87b7a0b3e999a771f4cbbc2f2fe80de6"
         },
         {
-          "path": "recipes/driving/prepare_autovla_training_input.sh",
+          "path": "recipes/driving/autovla/finetuning/prepare_autovla_training_input.sh",
           "sha256": "dfe9688a4f304b4ee2334b6c463a990bbe8f9369c7eeab54c9470799cdd79412"
         },
         {
-          "path": "recipes/driving/prepare_autovla_training_assets.sh",
+          "path": "recipes/driving/autovla/finetuning/prepare_autovla_training_assets.sh",
           "sha256": "ec1bc5a23daf9c04e6fc0b095719c54967530f45607c30e852952ae9d27a4336"
         },
         {
-          "path": "recipes/driving/run_autovla_finetune_job.sh",
+          "path": "recipes/driving/autovla/finetuning/run_autovla_finetune_job.sh",
           "sha256": "31712c9939042a88f30e54bb826bb0efdae565cabdf4c693affa2e4e1c2076af"
         },
         {
-          "path": "recipes/driving/prepare_navsim.sh",
+          "path": "recipes/driving/_shared/navsim/setup/prepare_navsim.sh",
           "sha256": "1b70a549cba5dad7da631e39e0a8dec1a349a576e6bae1451b237f55b8844659"
         },
         {
@@ -12780,39 +12780,39 @@
       "model": "unidrivevla",
       "reviewed_on": "2026-12-15",
       "source_commit": "9ab5308c8146cd1124d11cbc315144852b56b5bb",
-      "adapter": "recipes/driving/unidrive_finetune_smoke.py",
+      "adapter": "recipes/driving/unidrivevla/finetuning/unidrive_finetune_smoke.py",
       "adapter_sha256": "d52f8de9f4f9eb2bb47d1674e4a1330c3d0a37afa1c75733162061834cf030ea",
       "supporting_files": [
         {
-          "path": "recipes/driving/unidrive_training_input.py",
+          "path": "recipes/driving/unidrivevla/finetuning/unidrive_training_input.py",
           "sha256": "8aeacdad488ced7668b182d826215d6b2f07ae280ec5f98e88f0d91265f28e95"
         },
         {
-          "path": "recipes/driving/unidrive_selected_scene.py",
+          "path": "recipes/driving/unidrivevla/setup/unidrive_selected_scene.py",
           "sha256": "4d165288bce45b8704922028fcf0961d5a5d9c57220978d7f015bd45739c1fbc"
         },
         {
-          "path": "recipes/driving/patch_unidrive_flash_import.py",
+          "path": "recipes/driving/unidrivevla/setup/patch_unidrive_flash_import.py",
           "sha256": "5228edd5b3e90dc55d1101edc3903d259f1a69d6b1d8a2ba1783c1c25eabf214"
         },
         {
-          "path": "recipes/driving/prepare_unidrive_finetune.sh",
+          "path": "recipes/driving/unidrivevla/finetuning/prepare_unidrive_finetune.sh",
           "sha256": "58dd6f1e0b560af58bd9d0cbcd512099b163f724eb3194aaba45a174646cb47d"
         },
         {
-          "path": "recipes/driving/prepare_unidrive_training_labels.sh",
+          "path": "recipes/driving/unidrivevla/finetuning/prepare_unidrive_training_labels.sh",
           "sha256": "b32f349fffb713a12ddcc6444ef8f9ab1b50547c2cbf24a21c273fa5250f44c9"
         },
         {
-          "path": "recipes/driving/prepare_unidrive_training_input.sh",
+          "path": "recipes/driving/unidrivevla/finetuning/prepare_unidrive_training_input.sh",
           "sha256": "9ffff4ffa8e4c03bbff12994115c89c8413b3f2b273837bc58297d37ebfd5bb4"
         },
         {
-          "path": "recipes/driving/run_unidrive_training_attention_test.sh",
+          "path": "recipes/driving/unidrivevla/finetuning/run_unidrive_training_attention_test.sh",
           "sha256": "db97be72a77cec09b92a245ea11a9b7b2919806130f02564e8c83d28ae8eb1d0"
         },
         {
-          "path": "recipes/driving/run_unidrive_finetune_job.sh",
+          "path": "recipes/driving/unidrivevla/finetuning/run_unidrive_finetune_job.sh",
           "sha256": "044ad5ebc28874860efa2b28ae09a76867df77da54d00f8baab0144cbe333e1a"
         },
         {
@@ -14333,19 +14333,19 @@
       "model": "opendrivevla",
       "reviewed_on": "2026-12-16",
       "source_commit": "10e8095bc618d508cb70cca37b6956ac4db6e9f3",
-      "adapter": "recipes/driving/opendrive_finetune_smoke.py",
+      "adapter": "recipes/driving/opendrivevla/finetuning/opendrive_finetune_smoke.py",
       "adapter_sha256": "0e5de300fcf23bcd711f54002662d0944ccd3d5912bc4c3a56f65626f0f98083",
       "supporting_files": [
         {
-          "path": "recipes/driving/opendrive_training_input.py",
+          "path": "recipes/driving/opendrivevla/finetuning/opendrive_training_input.py",
           "sha256": "06636a67bd428f71d9324b9adc9ad0dee7631aa6f25ea2bffddd6186e7b30a49"
         },
         {
-          "path": "recipes/driving/prepare_opendrive_training_input.sh",
+          "path": "recipes/driving/opendrivevla/finetuning/prepare_opendrive_training_input.sh",
           "sha256": "13da2561be80db360827b901aeaf2d034ec46351f5a9cee62c595f3aa01724e5"
         },
         {
-          "path": "recipes/driving/run_opendrive_finetune_job.sh",
+          "path": "recipes/driving/opendrivevla/finetuning/run_opendrive_finetune_job.sh",
           "sha256": "b4d564523200afd375a3284745646d04ddb85638e2907557a3288447a6be5029"
         }
       ],

@@ -1,5 +1,5 @@
 [project]
-name = "robotics-policies"
+name = "physical-ai-policies"
 version = "0.1.0"
 description = "Robot policy and autonomous driving model recipes for AMD GPU evaluation"
 requires-python = ">=3.12"

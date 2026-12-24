@@ -4,24 +4,24 @@ Recipes for inference and fine-tuning of robot action models and autonomous
 driving policies on AMD GPUs. The catalog covers manipulation VLAs, world action
 models and driving planners, with architecture notes and model support checks.
 Physics simulation and environment generation belong in the sibling
-[robotics-simulators](https://github.com/jackhan-amd/robotics-simulators) project.
+[physical-ai-simulators](https://github.com/jackhan-amd/physical-ai-simulators) project.
 Future scene and environment prediction is maintained in
-[robotics-worldmodels](https://github.com/jackhan-amd/robotics-worldmodels).
+[physical-ai-worldmodels](https://github.com/jackhan-amd/physical-ai-worldmodels).
 
 Each catalog entry pins its upstream source commit. Inference, serving and
 fine-tuning have independent validation states. The Instinct results below are
 bounded smoke checks; other configurations need their own execution evidence.
 
-## Robotics on ROCm series
+## Physical AI on ROCm series
 
 [Project overview and workflow](https://jackhan-amd.github.io/robotics/)
 
 | Repository | Scope |
 |---|---|
-| [robotics-simulators](https://github.com/jackhan-amd/robotics-simulators) | GPU physics, rendering and environment scaling |
-| [robotics-policies](https://github.com/jackhan-amd/robotics-policies) | Robot and driving policy inference, serving and fine-tuning |
-| [robotics-worldmodels](https://github.com/jackhan-amd/robotics-worldmodels) | Future-observation and latent-state prediction |
-| [robotics-evaluation](https://github.com/jackhan-amd/robotics-evaluation) | Action-to-environment feedback checks with pinned components |
+| [physical-ai-simulators](https://github.com/jackhan-amd/physical-ai-simulators) | GPU physics, rendering and environment scaling |
+| [physical-ai-policies](https://github.com/jackhan-amd/physical-ai-policies) | Robot and driving policy inference, serving and fine-tuning |
+| [physical-ai-worldmodels](https://github.com/jackhan-amd/physical-ai-worldmodels) | Future-observation and latent-state prediction |
+| [physical-ai-evaluation](https://github.com/jackhan-amd/physical-ai-evaluation) | Action-to-environment feedback checks with pinned components |
 
 ## Instinct smoke checks
 
@@ -144,7 +144,7 @@ adapter requires publisher dataset approval.
 ## Closed-loop integration
 
 The [feedback integrations](docs/closed-loop.md) are maintained in
-[robotics-evaluation](https://github.com/jackhan-amd/robotics-evaluation).
+[physical-ai-evaluation](https://github.com/jackhan-amd/physical-ai-evaluation).
 OpenVLA/LIBERO and pi0.5/LIBERO passed bounded observation/action feedback
 checks. MILE passed a separate native actor/RSSM latent feedback check.
 Task-success rates and feedback-loop throughput were not measured.

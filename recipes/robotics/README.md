@@ -6,21 +6,21 @@ and DiT4DiT passed bounded Instinct fine-tuning checks. See [fine-tuning coverag
 
 ## VLA policies
 
-- [OpenVLA](openvla.md)
-- [SmolVLA through LeRobot](lerobot.md)
-- [Isaac GR00T N1.7](groot.md)
+- [OpenVLA](openvla/README.md)
+- [SmolVLA through LeRobot](smolvla/README.md)
+- [Isaac GR00T N1.7](groot/README.md)
 
 ## Flow-matching VLAs
 
-- [pi0 and pi0.5 through OpenPI](openpi.md)
+- [pi0 and pi0.5 through OpenPI](openpi/README.md)
 
 ## Generalist policy baseline
 
-- [Octo](octo.md)
+- [Octo](octo/README.md)
 
 ## World action models
 
-- [FastWAM and DiT4DiT](faster-action-models.md)
+- [FastWAM and DiT4DiT](faster-action-models/README.md)
 
 Record the embodiment, observation history, action normalization, predicted
 action horizon and executed horizon. Evaluate model inference separately from

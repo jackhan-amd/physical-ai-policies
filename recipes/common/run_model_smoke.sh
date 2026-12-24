@@ -16,19 +16,19 @@ if [[ "$model" == smolvla ]]; then
     dataset_revision=$("$work_root/envs/smolvla/bin/python" -c \
         'import json,sys; c=json.load(open(sys.argv[1])); print(c["cases"]["smolvla-instinct-rocm72-ft3"]["dataset"]["revision"])' \
         "$work_root/project/configs/reviewed-smokes.json")
-    "$work_root/envs/smolvla/bin/python" "$work_root/project/recipes/robotics/smolvla_smoke.py" \
+    "$work_root/envs/smolvla/bin/python" "$work_root/project/recipes/robotics/smolvla/inference/smolvla_smoke.py" \
         --models-root "$models_root" --data-root "$data_root" \
         --asset-record "$work_root/artifacts/checkpoints.json" \
         --output "$work_root/artifacts/$RUN_ID/smolvla" --optimizer-steps 3 \
         --dataset-revision "$dataset_revision"
 elif [[ "$model" == alpamayo2-edge-fixture ]]; then
-    "$work_root/envs/alpamayo2-edge/bin/python" "$work_root/project/recipes/driving/alpamayo_fixture_smoke.py" \
+    "$work_root/envs/alpamayo2-edge/bin/python" "$work_root/project/recipes/driving/_shared/alpamayo/inference/alpamayo_fixture_smoke.py" \
         --work-root "$work_root" --models-root "$models_root" --data-root "$data_root" \
         --output "$work_root/artifacts/$RUN_ID/alpamayo2-edge-fixture"
 elif [[ "$model" == alpamayo2-edge ]]; then
     # The model is already local; route dataset SDK downloads to data storage.
     export HF_HUB_CACHE="$data_root/physical-ai-av/hub"
-    "$work_root/envs/alpamayo2-edge/bin/python" "$work_root/project/recipes/driving/alpamayo_smoke.py" \
+    "$work_root/envs/alpamayo2-edge/bin/python" "$work_root/project/recipes/driving/_shared/alpamayo/inference/alpamayo_smoke.py" \
         --work-root "$work_root" --models-root "$models_root" \
         --data-root "$data_root" \
         --output "$work_root/artifacts/$RUN_ID/alpamayo2-edge"

@@ -1,7 +1,7 @@
 # Closed-loop integration
 
 Reviewed feedback checks are maintained in
-[robotics-evaluation](https://github.com/jackhan-amd/robotics-evaluation):
+[physical-ai-evaluation](https://github.com/jackhan-amd/physical-ai-evaluation):
 
 | Connection | Accepted scope |
 |---|---|
@@ -9,8 +9,8 @@ Reviewed feedback checks are maintained in
 | pi0.5 + LIBERO | Three GPU replans and fifteen environment steps with fresh camera/state feedback |
 | MILE native actor + RSSM | Six GPU latent transitions, exact state feedback and a controlled action-conditioning check |
 
-See the [accepted results](https://github.com/jackhan-amd/robotics-evaluation/blob/main/docs/results.md)
-and [pinned commands](https://github.com/jackhan-amd/robotics-evaluation/blob/main/docs/recipes.md).
+See the [accepted results](https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/docs/results.md)
+and [pinned commands](https://github.com/jackhan-amd/physical-ai-evaluation/blob/main/docs/recipes.md).
 The two LIBERO checks use CPU physics/rendering and GPU policy inference.
 They do not measure task-success rates or feedback-loop throughput. The MILE
 check uses learned imagination with a diagnostic fixture, without physical

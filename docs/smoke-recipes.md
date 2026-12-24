@@ -17,8 +17,8 @@ and a disposable work directory:
 
 ```bash
 export WORK_ROOT=/path/to/storage/spikes/policy-smoke
-export MODELS_ROOT=/path/to/storage/models/robotics-policies
-export DATA_ROOT=/path/to/storage/data/robotics-policies
+export MODELS_ROOT=/path/to/storage/models/physical-ai-policies
+export DATA_ROOT=/path/to/storage/data/physical-ai-policies
 mkdir -p "$WORK_ROOT/project" "$WORK_ROOT/artifacts" "$WORK_ROOT/tmp" "$WORK_ROOT/cache"
 mkdir -p "$MODELS_ROOT" "$DATA_ROOT"
 git archive HEAD | tar -xf - -C "$WORK_ROOT/project"
@@ -150,7 +150,7 @@ with the same Hugging Face account used on the worker. Keep credentials outside
 this repository. Then prepare the provided navigation example on the CPU:
 
 ```bash
-bash "$WORK_ROOT/project/recipes/driving/prepare_alpamayo_input.sh" \
+bash "$WORK_ROOT/project/recipes/driving/_shared/alpamayo/setup/prepare_alpamayo_input.sh" \
   "$WORK_ROOT" "$MODELS_ROOT" "$DATA_ROOT"
 ```
 
@@ -165,7 +165,7 @@ bash "$WORK_ROOT/project/recipes/common/run_model_smoke.sh" "$WORK_ROOT" "$MODEL
 
 This standalone CLI command has no separate reviewed run. Recorded-input
 inference is covered by the [serving recipe](serving-smokes.md#alpamayo-models);
-[the Edge recipe](../recipes/driving/alpamayo2-edge.md#bounded-native-joint-fine-tuning)
+[the Edge recipe](../recipes/driving/alpamayo-2-edge/README.md#bounded-native-joint-fine-tuning)
 records the completed native joint fine-tuning check.
 
 ## Serving
@@ -173,6 +173,6 @@ records the completed native joint fine-tuning check.
 See [Instinct serving checks](serving-smokes.md) for request/response validation,
 model-specific workarounds and the serving-before-fine-tuning sequence.
 
-The [GR00T recipe](../recipes/robotics/groot.md#bounded-droid-fine-tuning) records
+The [GR00T recipe](../recipes/robotics/groot/README.md#bounded-droid-fine-tuning) records
 its separate native DROID fine-tuning check, required video runtime and final
 working launch command.

@@ -2,7 +2,7 @@
 
 This repository maintains recipes and evaluation tools for robot policies and
 autonomous driving models. Physics engines and environment generation belong
-in the sibling robotics-simulators project.
+in the sibling physical-ai-simulators project.
 
 Execution scope is inference and fine-tuning from released checkpoints.
 Pretraining from scratch is out of scope. Review upstream fine-tuning availability

@@ -32,7 +32,7 @@ OpenPI uses its own [pinned LeRobot dependency](https://github.com/huggingface/l
 Octo uses [dlimp at its pinned revision](https://github.com/kvablack/dlimp/tree/5edaa4691567873d495633f2708982b42edf1972).
 These sources retain their notices in the external checkouts.
 
-The [CARAFE HIP patch](recipes/driving/patches/mmcv-carafe-hip-half.patch) applies
+The [CARAFE HIP patch](recipes/driving/unidrivevla/patches/mmcv-carafe-hip-half.patch) applies
 an explicit half-precision shuffle cast to the MMCV code shipped with the pinned
 UniDriveVLA source. Its original notice, `Copyright (c) OpenMMLab. All rights reserved`,
 is preserved. The upstream [MMCV license](licenses/mmcv-LICENSE.txt) is included
@@ -44,7 +44,7 @@ pinned [python-build-standalone release](https://github.com/astral-sh/python-bui
 The runtime and its bundled licenses remain in disposable storage. This
 repository distributes the acquisition recipe, not the runtime binaries.
 
-The [aggregation build patch](recipes/driving/patches/unidrive-aggregation-hip-filenames.patch)
+The [aggregation build patch](recipes/driving/unidrivevla/patches/unidrive-aggregation-hip-filenames.patch)
 changes a source filename in UniDriveVLA's extension setup so HIPify keeps the
 binding and device kernel as separate translation units. The recipe copies the
 unmodified binding inside the external checkout; its original contents and
@@ -54,7 +54,7 @@ The Octo adaptation recipe downloads the example RLDS dataset from the
 publisher's Berkeley host. Data stay in configured external storage; the
 repository license does not grant rights to that dataset.
 
-The [OpenDriveVLA CARAFE patch](recipes/driving/patches/opendrive-mmcv-carafe-hip-half.patch) applies the same explicit HIP half cast to that project's separately pinned MMCV checkout. The OpenMMLab notice and [MMCV license](licenses/mmcv-LICENSE.txt) also apply.
+The [OpenDriveVLA CARAFE patch](recipes/driving/opendrivevla/patches/opendrive-mmcv-carafe-hip-half.patch) applies the same explicit HIP half cast to that project's separately pinned MMCV checkout. The OpenMMLab notice and [MMCV license](licenses/mmcv-LICENSE.txt) also apply.
 
 ## Native driving preparation dependencies
 
@@ -76,7 +76,7 @@ cache remain separately acquired data. Their content hashes and original
 acquisition URLs are in the preparation scripts; the repository MIT license
 does not replace their terms.
 
-The [FastWAM single-GPU logging patch](recipes/robotics/patches/fastwam-single-gpu-logging.patch)
+The [FastWAM single-GPU logging patch](recipes/robotics/faster-action-models/patches/fastwam-single-gpu-logging.patch)
 guards optional DeepSpeed log metadata for the publisher's direct Python
 launcher. It leaves model and loss calculations in the pinned source. The
 [FastWAM MIT license](licenses/fastwam-LICENSE.txt) and the

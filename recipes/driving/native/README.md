@@ -39,7 +39,7 @@ build can take tens of minutes. The native full model uses PyTorch 2.5.1+rocm6.2
 Python 3.12, MMCV 1.7.2 and the publisher's Qwen replacement modules.
 
 ```bash
-bash recipes/driving/build_unidrive_ops_compat.sh "$WORK_ROOT"
+bash recipes/driving/unidrivevla/setup/build_unidrive_ops_compat.sh "$WORK_ROOT"
 args=(--work-root "$WORK_ROOT" --models-root "$MODEL_ROOT" --data-root "$DATA_ROOT")
 bash recipes/driving/native/prepare_unidrive_runtime.sh "${args[@]}"
 export LD_LIBRARY_PATH="$(dirname "$(g++ -print-file-name=libatomic.so.1)"):${LD_LIBRARY_PATH:-}"
@@ -67,7 +67,7 @@ It shares only the mini/CAN/map acquisition helper.
 
 ```bash
 python3.12 tools/prepare_python310.py --work-root "$WORK_ROOT"
-bash recipes/driving/build_opendrive_ops.sh "$WORK_ROOT"
+bash recipes/driving/opendrivevla/setup/build_opendrive_ops.sh "$WORK_ROOT"
 args=(--work-root "$WORK_ROOT" --models-root "$MODEL_ROOT" --data-root "$DATA_ROOT")
 bash recipes/driving/native/prepare_opendrive_runtime.sh "${args[@]}"
 python3.12 recipes/driving/native/prepare_opendrive_assets.py "${args[@]}"
@@ -87,7 +87,7 @@ After preparing the selected model, inspect GPU allocations. Submit one bounded
 job at a time and wait for completion before submitting the next.
 
 ```bash
-bash recipes/driving/run_unidrive_serving.sh "$WORK_ROOT" "$MODEL_ROOT" "$DATA_ROOT"
+bash recipes/driving/unidrivevla/serving/run_unidrive_serving.sh "$WORK_ROOT" "$MODEL_ROOT" "$DATA_ROOT"
 # Use run_opendrive_serving.sh for OpenDriveVLA after the first job finishes.
 ```
 
@@ -116,10 +116,10 @@ replayed inputs. These GPU checks establish execution, not throughput, closed-lo
 quality or fine-tuning support. The input replay does not establish a new
 clean-machine package build.
 
-Third-party notices under [licenses](licenses/) remain verbatim. See the
+Third-party notices under [licenses](licenses) remain verbatim. See the
 [project notices](../../../LICENSES.md) for acquisition and license boundaries.
 
-The [OpenDriveVLA fine-tuning recipe](../opendrivevla.md#reconstructed-supervised-fine-tuning)
+The [OpenDriveVLA fine-tuning recipe](../opendrivevla/README.md#reconstructed-supervised-fine-tuning)
 uses this same environment and recorded input setup for a separately reviewed,
 reconstructed supervised loop. The publisher's complete training launcher remains
 unreleased.

@@ -13,7 +13,7 @@
         "revision": "47a0ec7fc4ec123775a391911046cf33cf9ed83f",
         "reference": "https://huggingface.co/openvla/openvla-7b"
       },
-      "recipe": "recipes/robotics/openvla.md",
+      "recipe": "recipes/robotics/openvla/README.md",
       "inputs": "Image and language instruction",
       "outputs": "Robot action",
       "upstream_evaluation": "Recorded observation inference; task-specific robot evaluation",
@@ -47,7 +47,7 @@
         "reference": "https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479",
         "manifest_sha256": "f34efced84236d445aa50352f3d88ce87121834fe8a934fd6120e6de16b8c5de"
       },
-      "recipe": "recipes/robotics/openpi.md",
+      "recipe": "recipes/robotics/openpi/README.md",
       "inputs": "Images, robot state and language instruction",
       "outputs": "Robot action chunk",
       "upstream_evaluation": "Publisher examples; task-specific adaptation",
@@ -81,7 +81,7 @@
         "reference": "https://github.com/Physical-Intelligence/openpi/tree/215abfb217dbac7d5f1273282331b9b1866c0479",
         "manifest_sha256": "11d2bce87a4bb78ba64949e4f358c2ce1ff4cdff97546321f5b853896ce1fd93"
       },
-      "recipe": "recipes/robotics/openpi.md",
+      "recipe": "recipes/robotics/openpi/README.md",
       "inputs": "Images, robot state and language instruction",
       "outputs": "Robot action chunk",
       "upstream_evaluation": "Publisher examples; task-specific adaptation",
@@ -114,7 +114,7 @@
         "revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
         "reference": "https://huggingface.co/lerobot/smolvla_base"
       },
-      "recipe": "recipes/robotics/lerobot.md",
+      "recipe": "recipes/robotics/smolvla/README.md",
       "inputs": "Images, robot state and language instruction",
       "outputs": "Robot action chunk",
       "upstream_evaluation": "LeRobot observation and rollout examples",
@@ -154,7 +154,7 @@
         "revision": "373d34e2723d928870157d07dc216a19a624b5bb",
         "reference": "https://huggingface.co/nvidia/GR00T-N1.7-3B"
       },
-      "recipe": "recipes/robotics/groot.md",
+      "recipe": "recipes/robotics/groot/README.md",
       "inputs": "Images, embodiment-specific state and language",
       "outputs": "Robot action chunk",
       "upstream_evaluation": "Provided DROID episodes; task-specific simulation benchmarks",
@@ -194,7 +194,7 @@
         "revision": "ee3c10e8edd6ce2e8b1e8744d3c6fba4097bed48",
         "reference": "https://huggingface.co/rail-berkeley/octo-base-1.5"
       },
-      "recipe": "recipes/robotics/octo.md",
+      "recipe": "recipes/robotics/octo/README.md",
       "inputs": "Observation history and task conditioning",
       "outputs": "Robot action chunk",
       "upstream_evaluation": "Publisher inference example; matching robot configuration",
@@ -227,7 +227,7 @@
         "revision": "8eaceeb24c3cc92ff2a9c9a9d266a4941b836705",
         "reference": "https://huggingface.co/yuanty/fastwam"
       },
-      "recipe": "recipes/robotics/faster-action-models.md",
+      "recipe": "recipes/robotics/faster-action-models/README.md",
       "inputs": "Images, state and text context",
       "outputs": "Robot action chunk",
       "upstream_evaluation": "Supplied episode_perf helpers; separate LIBERO evaluation",
@@ -260,7 +260,7 @@
         "revision": "46237aebd3df427fcfb6a8ddc5ba5a3ab7b04a44",
         "reference": "https://huggingface.co/mondo-robotics/dit4dit-model"
       },
-      "recipe": "recipes/robotics/faster-action-models.md",
+      "recipe": "recipes/robotics/faster-action-models/README.md",
       "inputs": "Images, state and language instruction",
       "outputs": "Robot action chunk",
       "upstream_evaluation": "Supplied latency worker; separate LIBERO evaluation",
@@ -293,7 +293,7 @@
         "revision": "b92b6aa326bd3e2235db28f248ad5a30b5890e64",
         "reference": "https://huggingface.co/nvidia/Alpamayo2-Edge"
       },
-      "recipe": "recipes/driving/alpamayo2-edge.md",
+      "recipe": "recipes/driving/alpamayo-2-edge/README.md",
       "inputs": "Multi-camera history, ego history and navigation text",
       "outputs": "Reasoning text and future ego poses",
       "upstream_evaluation": "PhysicalAI-AV navigation manifest",
@@ -330,7 +330,7 @@
         "revision": "b12f967150b28ca76775aadc89a6dcc3140041bc",
         "reference": "https://huggingface.co/nvidia/Alpamayo-1.5-10B"
       },
-      "recipe": "recipes/driving/alpamayo1.5.md",
+      "recipe": "recipes/driving/alpamayo-1.5/README.md",
       "inputs": "Multi-camera history, ego history and navigation text",
       "outputs": "Reasoning text and future trajectory",
       "upstream_evaluation": "PhysicalAI-AV inference notebook",
@@ -371,7 +371,7 @@
         "revision": "42485540dd2c60e0784505401b6dac3bede4a06a",
         "reference": "https://huggingface.co/nvidia/Alpamayo2-Super"
       },
-      "recipe": "recipes/driving/alpamayo2.md",
+      "recipe": "recipes/driving/alpamayo-2-super/README.md",
       "inputs": "Multi-camera history, ego history and text",
       "outputs": "Reasoning text and future trajectory",
       "upstream_evaluation": "PhysicalAI-AV validation manifest and native expert",
@@ -405,7 +405,7 @@
         "revision": "a7d7ba3ed7529b248d2694c2defa31b35208340f",
         "reference": "https://huggingface.co/Zewei-Zhou/AutoVLA"
       },
-      "recipe": "recipes/driving/autovla.md",
+      "recipe": "recipes/driving/autovla/README.md",
       "inputs": "Driving observations and task context",
       "outputs": "Planning trajectory with optional reasoning",
       "upstream_evaluation": "Released NAVSIM checkpoint and evaluation script",
@@ -438,7 +438,7 @@
         "revision": "29d3aa2203c65c42b9931035a171093ca478d79a",
         "reference": "https://huggingface.co/owl10/UniDriveVLA_Nusc_Base_Stage3"
       },
-      "recipe": "recipes/driving/unidrivevla.md",
+      "recipe": "recipes/driving/unidrivevla/README.md",
       "inputs": "Driving images, vehicle state and task context",
       "outputs": "Perception, understanding and planning outputs",
       "upstream_evaluation": "nuScenes; separate Bench2Drive checkpoint",
@@ -478,7 +478,7 @@
         "revision": "5b219caae79ae65b7068fc9cf442220b75f07dff",
         "reference": "https://huggingface.co/OpenDriveVLA/OpenDriveVLA-0.5B"
       },
-      "recipe": "recipes/driving/opendrivevla.md",
+      "recipe": "recipes/driving/opendrivevla/README.md",
       "inputs": "Driving perception, ego state and driver command",
       "outputs": "Driving action or trajectory representation",
       "upstream_evaluation": "nuScenes recorded-data evaluation",
@@ -511,7 +511,7 @@
         "revision": "26c7c89e797d4e25bbf640013317af8da26a5454",
         "reference": "https://huggingface.co/RenzKa/simlingo"
       },
-      "recipe": "recipes/driving/simlingo.md",
+      "recipe": "recipes/driving/simlingo/README.md",
       "inputs": "Camera observation and driving context",
       "outputs": "Driving actions and language outputs",
       "upstream_evaluation": "CARLA 0.9.15 / Bench2Drive",
@@ -544,7 +544,7 @@
         "revision": "8e3cc29cfdb5aa1a4c0818012f9a250d5153bc71",
         "reference": "https://huggingface.co/hustvl/DiffusionDrive"
       },
-      "recipe": "recipes/driving/diffusiondrive.md",
+      "recipe": "recipes/driving/diffusiondrive/README.md",
       "inputs": "Driving sensor observations and ego state",
       "outputs": "Planning trajectory",
       "upstream_evaluation": "NAVSIM; separate nuScenes checkpoint",
