@@ -1,0 +1,186 @@
+{
+  "projects": {
+    "openvla": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": []
+    },
+    "pi0": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla",
+        "flow_matching_policy"
+      ],
+      "physics": []
+    },
+    "pi05": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla",
+        "flow_matching_policy"
+      ],
+      "physics": []
+    },
+    "smolvla": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": []
+    },
+    "groot-n1.7": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": []
+    },
+    "octo": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "generalist_policy"
+      ],
+      "physics": []
+    },
+    "fastwam": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "world_action_model"
+      ],
+      "physics": []
+    },
+    "dit4dit": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "robotics"
+      ],
+      "families": [
+        "world_action_model"
+      ],
+      "physics": []
+    },
+    "alpamayo-2-edge": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla",
+        "reasoning_vla"
+      ],
+      "physics": []
+    },
+    "alpamayo-1.5": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla",
+        "reasoning_vla"
+      ],
+      "physics": []
+    },
+    "alpamayo-2-super": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla",
+        "reasoning_vla"
+      ],
+      "physics": []
+    },
+    "autovla": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla",
+        "reasoning_vla"
+      ],
+      "physics": []
+    },
+    "unidrivevla": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": []
+    },
+    "opendrivevla": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": []
+    },
+    "simlingo": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "vla"
+      ],
+      "physics": []
+    },
+    "diffusiondrive": {
+      "kind": "model",
+      "role": "policy",
+      "domains": [
+        "driving"
+      ],
+      "families": [
+        "diffusion_planner"
+      ],
+      "physics": []
+    }
+  }
+}
